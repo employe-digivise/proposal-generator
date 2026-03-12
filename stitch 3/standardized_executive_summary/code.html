@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Summary - Digivise</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'digivise-purple': '#6210b3',
+            'digivise-orange': '#f17b21',
+            'digivise-green': '#28a745',
+          },
+          aspectRatio: {
+            'design': '1280 / 2293',
+          },
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafb;
+    }
+    .headline-tight {
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+  </style>
+<style data-purpose="layout-constraints">
+    /* Ensuring the container maintains a dense, compact feel on larger screens while following the 1280x2293 intent */
+    .page-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: white;
+      min-height: 100vh;
+      box-shadow: 0 0 50px rgba(0,0,0,0.05);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-[#f0f2f5] flex justify-center items-start min-h-screen">
+<!-- BEGIN: Page Container -->
+<div class="page-container w-full flex flex-col aspect-design mx-auto bg-[#f9fafb] min-h-screen shadow-2xl overflow-hidden" data-purpose="main-layout-wrapper">
+<!-- BEGIN: Header Section -->
+<header class="bg-digivise-purple py-12 flex flex-col items-center justify-center space-y-6" data-purpose="page-header">
+<div class="w-full flex flex-col items-center py-16">
+<h1 class="text-white text-4xl md:text-6xl font-extrabold tracking-widest uppercase mb-8">
+          EXECUTIVE SUMMARY
+        </h1>
+<!-- Pagination Dots Indicator -->
+<div class="flex space-x-3">
+<span class="w-5 h-5 rounded-full bg-digivise-orange"></span>
+<span class="w-5 h-5 rounded-full bg-digivise-green"></span>
+<span class="w-5 h-5 rounded-full bg-white"></span>
+</div>
+</div>
+</header>
+<!-- END: Header Section -->
+<!-- BEGIN: Main Content -->
+<main class="flex-grow px-12 md:px-24 py-20 space-y-24 bg-white" data-purpose="executive-content">
+<!-- BEGIN: Metric Cards Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8" data-purpose="metrics-grid">
+<!-- Card 1: Brands -->
+<div class="bg-digivise-orange rounded-[60px] p-16 text-center text-white flex flex-col justify-center items-center shadow-xl aspect-square transform hover:scale-[1.02] transition-transform duration-300">
+<div class="text-8xl md:text-[10rem] font-extrabold mb-4">+50</div>
+<div class="text-5xl md:text-7xl font-bold mb-8">Brands</div>
+<div class="text-2xl md:text-3xl font-semibold opacity-90 max-w-xs">
+          Brands Dibantu Berkembang
+        </div>
+</div>
+<!-- Card 2: Conversion Rate -->
+<div class="bg-digivise-purple rounded-[60px] p-16 text-center text-white flex flex-col justify-center items-center shadow-xl aspect-square transform hover:scale-[1.02] transition-transform duration-300">
+<div class="text-8xl md:text-[10rem] font-extrabold mb-4">+70%</div>
+<div class="text-4xl md:text-6xl font-bold mb-8">Conversion Rate</div>
+<div class="text-2xl md:text-3xl font-semibold opacity-90 max-w-xs">
+          Average Conversion Rate
+        </div>
+</div>
+</section>
+<!-- END: Metric Cards Section -->
+<!-- BEGIN: About Us Section -->
+<section class="space-y-8" data-purpose="about-us-content">
+<div class="space-y-10">
+<h2 class="text-digivise-purple text-3xl md:text-5xl font-extrabold uppercase tracking-tight">
+          TENTANG KAMI
+        </h2>
+<article class="max-w-6xl">
+<p class="text-black text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight">
+            Digivise hadir sebagai growth partner yang membantu brand mengambil keputusan berbasis data, membangun sistem evaluasi yang rapi, serta mendorong pertumbuhan yang berkelanjutan melalui performance marketing.
+          </p>
+</article>
+<!-- BEGIN: Tag Pills -->
+<div class="flex flex-wrap gap-6 pt-8" data-purpose="feature-tags">
+<span class="bg-digivise-green text-white px-10 py-5 rounded-full text-xl md:text-2xl font-bold uppercase">
+            Performance Marketing
+          </span>
+<span class="bg-digivise-green text-white px-10 py-5 rounded-full text-xl md:text-2xl font-bold uppercase">
+            Data-Driven
+          </span>
+<span class="bg-digivise-green text-white px-10 py-5 rounded-full text-xl md:text-2xl font-bold uppercase">
+            Growth Partner
+          </span>
+</div>
+</div>
+</section>
+<!-- END: About Us Section -->
+</main>
+<!-- END: Main Content -->
+</div>
+<!-- END: Page Container -->
+</body></html>

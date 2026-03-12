@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal Penawaran — <%= clientName %>
+  </title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===================== GLOBAL / RESET ===================== */
+    :root {
+      --orange: #FF6B00;
+      --orange-light: #F7931E;
+      --purple: #2D1B69;
+      --purple-light: #6C3FC5;
+      --green: #8DC63F;
+      --green-lime: #C8E63A;
+      --white: #FFFFFF;
+      --gray: #F5F5F5;
+      --text-dark: #1A1A2E;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e0e0e0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      overflow: hidden;
+      background: var(--white);
+      position: relative;
+      margin: 0 auto 20px;
+      page-break-after: always;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    .wave-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===================== PAGE 1: COVER ===================== */
+    .page-cover {
+      background: #F7F6F1;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-waves-tl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 42%;
+      overflow: hidden;
+    }
+
+    .cover-logo-tr {
+      position: absolute;
+      top: 32px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+    }
+
+    .cover-logo-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cover-logo-bar {
+      height: 4px;
+      width: 28px;
+      border-radius: 2px;
+    }
+
+    .cover-logo-bar:nth-child(1) {
+      background: var(--orange);
+      width: 28px;
+    }
+
+    .cover-logo-bar:nth-child(2) {
+      background: var(--green);
+      width: 20px;
+    }
+
+    .cover-logo-bar:nth-child(3) {
+      background: var(--text-dark);
+      width: 28px;
+    }
+
+    .cover-main {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cover-asterisk {
+      font-size: 56px;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    .cover-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 0.92;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .cover-divider-line {
+      width: 100%;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .cover-client-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 5px;
+    }
+
+    /* ===================== PAGE 2: EXECUTIVE SUMMARY ===================== */
+    .page-exec {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .exec-header {
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      padding: 40px 56px 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .exec-label {
+      display: none;
+    }
+
+    .exec-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .exec-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .exec-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .exec-dots span:nth-child(1) {
+      background: var(--orange);
+    }
+
+    .exec-dots span:nth-child(2) {
+      background: var(--green);
+    }
+
+    .exec-dots span:nth-child(3) {
+      background: var(--white);
+      opacity: 0.6;
+    }
+
+    .exec-body {
+      padding: 36px 56px 28px;
+    }
+
+    .exec-stats-row {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .exec-stat-card {
+      flex: 1;
+      background: var(--orange);
+      border-radius: 22px;
+      padding: 32px 24px;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .exec-stat-card:nth-child(2) {
+      background: var(--purple);
+    }
+
+    .exec-stat-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .exec-stat-value-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .exec-stat-label {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .exec-desc-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--purple);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .exec-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.85;
+      color: var(--text-dark);
+    }
+
+    .exec-badge-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .exec-badge {
+      background: var(--green);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 18px;
+      border-radius: 20px;
+    }
+
+    /* ===================== PAGE 3: CLIENT CONTEXT & KEY FINDINGS ===================== */
+    .page-context {
+      background: #F7F6F1;
+      padding: 0;
+      position: relative;
+    }
+
+    .context-header {
+      padding: 32px 56px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .context-title-area {
+      text-align: left;
+    }
+
+    .context-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .context-title-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 6px;
+      align-self: flex-start;
+      padding-top: 6px;
+    }
+
+    .context-title-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .context-title-dots span:nth-child(1) {
+      background: var(--purple);
+    }
+
+    .context-title-dots span:nth-child(2) {
+      background: var(--purple-light);
+    }
+
+    .context-title-dots span:nth-child(3) {
+      background: var(--orange);
+    }
+
+    .context-body {
+      padding: 6px 56px 16px;
+    }
+
+    .context-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #444;
+      text-align: justify;
+      margin-bottom: 18px;
+    }
+
+    .context-findings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .finding-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      background: var(--green-lime);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .finding-icon-circle {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 2px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .finding-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .finding-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .finding-desc {
+      font-size: 12.5px;
+      color: #333;
+      line-height: 1.45;
+    }
+
+    .finding-dot {
+      display: none;
+    }
+
+    /* ===================== PAGE 4: BUSINESS CHALLENGES ===================== */
+    .page-challenges {
+      background: #F7F6F1;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .challenges-wave-tr {
+      display: none;
+    }
+
+    .challenges-header {
+      padding: 36px 56px 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .challenges-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.0;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .challenges-underline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .challenges-underline-line {
+      width: 120px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .challenges-underline-dot {
+      display: none;
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 56px 0;
+    }
+
+    .challenge-card {
+      background: var(--orange);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 185px;
+    }
+
+    .challenge-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .challenge-card-icon {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .challenge-card-content h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .challenge-card-content p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.55;
+    }
+
+    .challenges-center {
+      padding: 16px 56px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .challenges-center .challenge-card {
+      max-width: 50%;
+      width: 100%;
+    }
+
+    .challenges-footer-bar {
+      display: none;
+    }
+
+    /* ===================== PAGE 5: OBJECTIVES & KPI ===================== */
+    .page-kpi {
+      background: #F7F6F1;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-wave-tl {
+      display: none;
+    }
+
+    .kpi-dots {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .kpi-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .kpi-dots span:nth-child(1) {
+      background: var(--orange);
+    }
+
+    .kpi-dots span:nth-child(2) {
+      background: var(--green);
+    }
+
+    .kpi-dots span:nth-child(3) {
+      background: var(--purple);
+    }
+
+    .kpi-page-title {
+      text-align: right;
+      padding: 32px 56px 0 200px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-page-title h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .kpi-sub {
+      text-align: right;
+      padding: 4px 56px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--orange);
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-sub-line {
+      height: 2px;
+      background: var(--orange);
+      margin: 8px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-body {
+      padding: 12px 56px 16px;
+    }
+
+    .objectives-box {
+      border: 2px solid var(--orange);
+      border-radius: 14px;
+      position: relative;
+      margin-bottom: 24px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .objectives-label {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 28px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .objectives-list {
+      list-style: disc;
+      padding: 28px 36px 14px 54px;
+    }
+
+    .objectives-list li {
+      font-size: 15px;
+      color: var(--text-dark);
+      padding: 10px 0;
+      border-bottom: 1px solid #E8E0D8;
+      line-height: 1.6;
+    }
+
+    .objectives-list li:last-child {
+      border-bottom: none;
+    }
+
+    .kpi-section-title {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .kpi-section-title span {
+      display: inline-block;
+      border: 2px solid var(--purple);
+      border-radius: 20px;
+      color: var(--purple);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 9px 28px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 28px;
+    }
+
+    .kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .kpi-bubble {
+      background: var(--green);
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .kpi-item-desc {
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.5;
+      padding: 0 4px;
+    }
+
+    .kpi-footer-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      overflow: hidden;
+    }
+
+    /* ===================== PAGE 6: WORKFLOW ===================== */
+    .page-workflow {
+      background: #F7F6F1;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-dots {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .wf-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .wf-dots span:nth-child(1) {
+      background: var(--orange);
+    }
+
+    .wf-dots span:nth-child(2) {
+      background: var(--green);
+    }
+
+    .wf-dots span:nth-child(3) {
+      background: var(--purple);
+    }
+
+    .wf-tri-tr {
+      display: none;
+    }
+
+    .wf-dot-tr {
+      display: none;
+    }
+
+    .wf-header {
+      padding: 32px 56px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wf-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+
+    .wf-title-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--orange);
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .wf-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .wf-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .wf-sub-line {
+      width: 50px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .wf-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--orange);
+    }
+
+    .wf-tagline {
+      font-size: 13px;
+      color: #555;
+      font-style: italic;
+      padding-left: 4px;
+    }
+
+    .wf-zigzag {
+      padding: 12px 56px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .wf-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+      min-height: 108px;
+    }
+
+    .wf-step-row.alt {
+      flex-direction: row-reverse;
+    }
+
+    .wf-circle {
+      width: 82px;
+      height: 82px;
+      min-width: 82px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+      position: relative;
+    }
+
+    .wf-step-content {
+      flex: 1;
+      padding: 4px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wf-step-row.alt .wf-step-content {
+      text-align: right;
+    }
+
+    .wf-label-pill {
+      background: var(--green);
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .wf-step-row.alt .wf-label-pill {
+      align-self: flex-end;
+    }
+
+    .wf-step-desc {
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .wf-connector {
+      width: 2px;
+      min-height: 30px;
+      background: var(--orange);
+      margin-left: 40px;
+      position: relative;
+    }
+
+    .wf-connector:before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -40px;
+      width: 80px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .wf-connector.alt-conn {
+      margin-left: auto;
+      margin-right: 40px;
+    }
+
+    .wf-connector.alt-conn:before {
+      left: auto;
+      right: -40px;
+    }
+
+    .wf-footer {
+      position: absolute;
+      bottom: 16px;
+      left: 56px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .wf-diamond {
+      width: 14px;
+      height: 14px;
+      background: var(--purple);
+      transform: rotate(45deg);
+      opacity: 0.5;
+    }
+
+    .wf-d2 {
+      opacity: 0.35;
+    }
+
+    .wf-d3 {
+      opacity: 0.2;
+    }
+
+    /* ===================== PAGE 7: DIGIVISE APPROACH ===================== */
+    .page-approach {
+      background: #F7F6F1;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ap-wave-tl {
+      display: none;
+    }
+
+    .ap-dots {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .ap-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .ap-wave-tr {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      width: 100px;
+      height: 200px;
+      opacity: 0.3;
+    }
+
+    .ap-icon-tr {
+      position: absolute;
+      top: 24px;
+      left: 56px;
+      font-size: 42px;
+    }
+
+    .ap-header {
+      padding: 86px 56px 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ap-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.0;
+      text-transform: uppercase;
+    }
+
+    .ap-subtitle {
+      font-size: 14px;
+      color: #333;
+      margin-top: 14px;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .ap-subtitle strong {
+      font-weight: 700;
+    }
+
+    .ap-points {
+      padding: 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ap-point-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ap-bullet {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .ap-pill {
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 28px;
+      border-radius: 14px;
+      flex: 1;
+    }
+
+    .ap-footer-text {
+      position: absolute;
+      bottom: 28px;
+      left: 56px;
+      right: 56px;
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* ===================== PAGE 8: SCOPE OF WORK ===================== */
+    .page-scope {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .sc-wave-tl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 120px;
+    }
+
+    .sc-wave-br {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 140px;
+      height: 140px;
+    }
+
+    .sc-title-band {
+      padding: 40px 56px 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sc-dots-tl {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .sc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .sc-sub {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .sc-legend {
+      padding: 8px 56px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sc-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sc-legend-indent1 {
+      padding-left: 20px;
+    }
+
+    .sc-legend-indent2 {
+      padding-left: 40px;
+    }
+
+    .sc-badge-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .sc-num-purple {
+      background: var(--purple-light);
+    }
+
+    .sc-num-orange {
+      background: var(--orange);
+    }
+
+    .sc-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .sc-badge-purple {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .sc-badge-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .sc-legend-text {
+      font-size: 11px;
+      color: #555;
+    }
+
+    .sc-legend-arrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sc-box {
+      margin: 0 48px 16px;
+      border: 2px solid #EBEBEB;
+      border-radius: 16px;
+      padding: 18px 22px;
+      background: #FAFAFA;
+    }
+
+    .sc-category {
+      margin-bottom: 14px;
+    }
+
+    .sc-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .sc-cat-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .sc-cat-icon {
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    .sc-cat-title strong {
+      font-size: 13px;
+      color: var(--purple);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    .sc-items {
+      list-style: none;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sc-items li {
+      font-size: 11.5px;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sc-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .sc-tag-included {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .sc-tag-optional {
+      background: #9B59B6;
+      color: var(--white);
+    }
+
+    .sc-tag-phase2 {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    /* ===================== PAGE 9: PRICING & COMMITMENT ===================== */
+    .page-pricing {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .pr-dots {
+      position: absolute;
+      top: 16px;
+      left: 48px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .pr-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .pr-header {
+      padding: 36px 56px 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .pr-illus {
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .pr-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.0;
+      text-transform: uppercase;
+    }
+
+    .pr-underline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pr-underline-line {
+      width: 90px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .pr-underline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .pr-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px 36px 16px;
+      align-items: center;
+    }
+
+    .pr-cards-row {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pr-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .pr-card-wide {
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .pr-card-header {
+      background: linear-gradient(160deg, var(--purple), var(--purple-light));
+      padding: 18px 16px 15px;
+    }
+
+    .pr-plan-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 1.5px;
+      margin-bottom: 5px;
+    }
+
+    .pr-plan-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--orange-light);
+      line-height: 1.2;
+    }
+
+    .pr-features {
+      list-style: none;
+      padding: 14px 14px 10px;
+      flex: 1;
+      background: var(--white);
+      border: 1px solid #eee;
+      border-top: none;
+    }
+
+    .pr-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--text-dark);
+      padding: 5px 0;
+      line-height: 1.35;
+    }
+
+    .pr-check {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .pr-commit {
+      background: #F7F7F7;
+      border: 1px solid #eee;
+      border-top: 2px solid var(--orange);
+      border-radius: 0 0 16px 16px;
+      padding: 12px 14px 14px;
+    }
+
+    .pr-commit-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--purple);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .pr-commit-desc {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.45;
+    }
+
+    /* ===================== PAGE 10: TERMS & EXPECTATIONS ===================== */
+    .page-terms {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .tm-wave-tr {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 160px;
+      height: 140px;
+    }
+
+    .tm-header {
+      padding: 40px 56px 22px;
+    }
+
+    .tm-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .tm-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tm-line {
+      width: 70px;
+      height: 3px;
+      background: var(--purple-light);
+      border-radius: 2px;
+    }
+
+    .tm-line-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple-light);
+    }
+
+    .tm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+      padding: 12px 48px;
+      height: 198mm;
+    }
+
+    .tm-cell {
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .tm-cell-green {
+      background: linear-gradient(135deg, #00C853, #8DC63F);
+      color: var(--white);
+    }
+
+    .tm-cell-photo {
+      background: #F5F5F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tm-photo-inner {
+      text-align: center;
+      color: #999;
+    }
+
+    .tm-photo-inner-alt {
+      background: #EEE;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .tm-photo-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .tm-photo-label {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .tm-cell-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .tm-cell-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .tm-cell-list {
+      list-style: none;
+    }
+
+    .tm-cell-list li {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      line-height: 1.45;
+    }
+
+    .tm-cell-list li:last-child {
+      border-bottom: none;
+    }
+
+    .tm-footer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: var(--purple);
+    }
+
+    /* ===================== PAGE 11: THANK YOU ===================== */
+    .page-thankyou {
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ty-wave-tr {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 300px;
+    }
+
+    .ty-wave-bl {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 300px;
+      height: 280px;
+    }
+
+    .ty-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .ty-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 92px;
+      font-weight: 900;
+      color: var(--purple);
+      letter-spacing: 5px;
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .ty-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 52px;
+    }
+
+    .ty-contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .ty-contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ty-contact-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .ty-contact-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--purple);
+      font-weight: 500;
+    }
+  </style>
+
+<body>
+  <% /* ── MODULE VARIABLES ── */ /* modules, serviceType, isDigital, isCreative are injected by generate_proposal.js */
+    var _modules=(typeof modules !=='undefined' && modules) ? modules : { digital: true, creative: false }; var d={};
+    d.clientName=clientName || 'Nama Klien' ; d.tagline=tagline || 'DIGIVISE EDUCATION' ; d.stats=stats || {
+    brands: '+50 Brands' , conversionRate: '+70% Conversion Rate' }; /* Executive Summary — resolved by generator */
+    d.executiveSummary=(typeof executiveSummary !=='undefined' && executiveSummary) ? executiveSummary
+    : 'Digivise hadir sebagai growth partner.' ; /* Executive badges — resolved by generator */ d.execBadges=(typeof
+    execBadges !=='undefined' && execBadges && execBadges.length> 0)
+    ? execBadges
+    : ['PERFORMANCE MARKETING', 'DATA-DRIVEN', 'GROWTH PARTNER'];
+
+    /* Key Findings — already resolved and capped at 4 by generator */
+    d.keyFindings = (typeof keyFindings !== 'undefined' && keyFindings && keyFindings.length > 0)
+    ? keyFindings
+    : [
+    { icon: '💰', label: 'Revenue', desc: '' },
+    { icon: '📢', label: 'Campaign', desc: '' },
+    { icon: '📊', label: 'Performa', desc: '' },
+    { icon: '🔍', label: 'Evaluasi', desc: '' }
+    ];
+
+    d.challenges = (typeof challenges !== 'undefined' && challenges && challenges.length > 0)
+    ? challenges
+    : [
+    { icon: '📣', title: 'IKLAN', desc: 'Iklan aktif namun performa cenderung stagnan' },
+    { icon: '💵', title: 'BUDGET', desc: 'Budget meningkat tanpa peningkatan profit sepadan' },
+    { icon: '📋', title: 'DATA', desc: 'Banyak data tersedia tetapi minim insight actionable' },
+    { icon: '📈', title: 'SCALLING', desc: 'Scaling dilakukan tanpa framework yang jelas' },
+    { icon: '🔎', title: 'EVALUASI', desc: 'Evaluasi performa masih reaktif, bukan sistematis' }
+    ];
+
+    d.objectives = (typeof objectives !== 'undefined' && objectives && objectives.length > 0)
+    ? objectives
+    : [
+    'Meningkatkan revenue secara berkelanjutan',
+    'Menjaga efisiensi biaya iklan',
+    'Membangun sistem evaluasi dan scaling yang sehat'
+    ];
+
+    /* KPIs — already resolved and filtered by generator */
+    d.kpis = (typeof kpis !== 'undefined' && kpis && kpis.length > 0)
+    ? kpis
+    : [
+    { label: 'ROAS / Cost Ratio', desc: 'Mengukur efisiensi iklan dan dampaknya terhadap revenue.' },
+    { label: 'Cost per Purchase', desc: 'Memantau biaya yang dikeluarkan untuk setiap transaksi.' },
+    { label: 'Revenue Growth', desc: 'Menilai pertumbuhan bisnis secara keseluruhan.' },
+    { label: 'Conversion Rate', desc: 'Mengukur kualitas traffic dan performa funnel.' },
+    { label: 'Creative Performance Ratio', desc: 'Menilai efektivitas konten dan materi iklan.' }
+    ];
+    %>
+
+
+
+
+
+    <!-- ===================== PAGE 1: COVER ===================== -->
+    <div class="page page-cover">
+
+      <!-- Wave decoration top-left (layered horizontal sine waves green/orange) -->
+      <div class="cover-waves-tl">
+        <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <!-- Green waves -->
+          <path d="M0,20  Q55,5  110,20  Q165,35 220,20  Q275,5  330,20  Q385,35 440,20" fill="none" stroke="#8DC63F"
+            stroke-width="1.4" opacity="0.7" />
+          <path d="M0,38  Q55,23 110,38  Q165,53 220,38  Q275,23 330,38  Q385,53 440,38" fill="none" stroke="#8DC63F"
+            stroke-width="1.4" opacity="0.65" />
+          <path d="M0,56  Q55,41 110,56  Q165,71 220,56  Q275,41 330,56  Q385,71 440,56" fill="none" stroke="#C8E63A"
+            stroke-width="1.2" opacity="0.6" />
+          <path d="M0,74  Q55,59 110,74  Q165,89 220,74  Q275,59 330,74  Q385,89 440,74" fill="none" stroke="#C8E63A"
+            stroke-width="1.2" opacity="0.55" />
+          <path d="M0,92  Q55,77 110,92  Q165,107 220,92 Q275,77 330,92  Q385,107 440,92" fill="none" stroke="#8DC63F"
+            stroke-width="1.0" opacity="0.5" />
+          <!-- Transition orange -->
+          <path d="M0,112 Q55,97 110,112 Q165,127 220,112 Q275,97 330,112 Q385,127 440,112" fill="none" stroke="#F7931E"
+            stroke-width="1.2" opacity="0.5" />
+          <path d="M0,132 Q55,117 110,132 Q165,147 220,132 Q275,117 330,132 Q385,147 440,132" fill="none"
+            stroke="#FF6B00" stroke-width="1.2" opacity="0.48" />
+          <path d="M0,152 Q55,137 110,152 Q165,167 220,152 Q275,137 330,152 Q385,167 440,152" fill="none"
+            stroke="#F7931E" stroke-width="1.0" opacity="0.45" />
+          <path d="M0,172 Q55,157 110,172 Q165,187 220,172 Q275,157 330,172 Q385,187 440,172" fill="none"
+            stroke="#FF6B00" stroke-width="1.0" opacity="0.42" />
+          <path d="M0,192 Q55,177 110,192 Q165,207 220,192 Q275,177 330,192 Q385,207 440,192" fill="none"
+            stroke="#F7931E" stroke-width="0.9" opacity="0.35" />
+          <!-- Fade out -->
+          <path d="M0,212 Q55,197 110,212 Q165,227 220,212 Q275,197 330,212 Q385,227 440,212" fill="none"
+            stroke="#F7931E" stroke-width="0.8" opacity="0.25" />
+          <path d="M0,232 Q55,217 110,232 Q165,247 220,232 Q275,217 330,232 Q385,247 440,232" fill="none"
+            stroke="#F7931E" stroke-width="0.7" opacity="0.18" />
+          <path d="M0,252 Q55,237 110,252 Q165,267 220,252 Q275,237 330,252 Q385,267 440,252" fill="none"
+            stroke="#F7931E" stroke-width="0.6" opacity="0.12" />
+          <path d="M0,272 Q55,257 110,272 Q165,287 220,272 Q275,257 330,272 Q385,287 440,272" fill="none"
+            stroke="#F7931E" stroke-width="0.5" opacity="0.07" />
+        </svg>
+      </div>
+
+      <!-- DIGIVISE logo top-right -->
+      <div class="cover-logo-tr">
+        <div class="cover-logo-text">DIGIVISE</div>
+        <div class="cover-logo-bars">
+          <div class="cover-logo-bar"></div>
+          <div class="cover-logo-bar"></div>
+          <div class="cover-logo-bar"></div>
+        </div>
+      </div>
+
+      <!-- Main content bottom half -->
+      <div class="cover-main">
+        <div class="cover-asterisk">*</div>
+        <div class="cover-title">PROPOSAL<br>PENAWARAN</div>
+        <div class="cover-divider-line"></div>
+        <div class="cover-client-name">
+          <%= d.clientName %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== PAGE 2: EXECUTIVE SUMMARY ===================== -->
+    <div class="page page-exec">
+
+      <div class="exec-header">
+        <h2 class="exec-title">EXECUTIVE SUMMARY</h2>
+        <div class="exec-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="exec-body">
+        <div class="exec-stats-row">
+          <div class="exec-stat-card">
+            <div class="exec-stat-value">
+              <%= d.stats.brands %>
+            </div>
+            <div class="exec-stat-value-label">Brands</div>
+            <div class="exec-stat-label">Brands Dibantu Berkembang</div>
+          </div>
+          <div class="exec-stat-card">
+            <div class="exec-stat-value">
+              <%= d.stats.conversionRate %>
+            </div>
+            <div class="exec-stat-value-label">Conversion Rate</div>
+            <div class="exec-stat-label">Average Conversion Rate</div>
+          </div>
+        </div>
+
+        <div class="exec-desc-label">TENTANG KAMI</div>
+        <p class="exec-desc">
+          <%= d.executiveSummary %>
+        </p>
+
+        <div class="exec-badge-row">
+          <% d.execBadges.forEach(function(badge) { %>
+            <span class="exec-badge">
+              <%= badge %>
+            </span>
+            <% }); %>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== PAGE 3: CLIENT CONTEXT & KEY FINDINGS ===================== -->
+    <div class="page page-context">
+
+      <div class="context-header">
+        <div class="context-title-area">
+          <h2 class="context-title">CLIENT CONTEXT<br>&amp; KEY FINDINGS</h2>
+        </div>
+        <div class="context-title-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="context-body">
+        <p class="context-desc">
+          <% var _kfi=(typeof keyFindingsIntro !=='undefined' && keyFindingsIntro) ? keyFindingsIntro
+            : 'Berdasarkan diskusi dan peninjauan awal bersama tim klien, kami mencatat beberapa kondisi utama yang saat ini memengaruhi performa bisnis dan aktivitas pemasaran.'
+            ; %>
+            <%= _kfi %>
+        </p>
+
+
+        <div class="context-findings">
+          <% d.keyFindings.forEach(function(f, i) { %>
+            <div class="finding-item">
+              <div class="finding-icon-circle">
+                <%= f.icon %>
+              </div>
+              <div class="finding-text">
+                <div class="finding-label">
+                  <%= f.label %>
+                </div>
+                <div class="finding-desc">
+                  <%= f.desc %>
+                </div>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== PAGE 4: BUSINESS CHALLENGES ===================== -->
+    <div class="page page-challenges">
+
+      <div class="challenges-header">
+        <div class="challenges-title">BUSINESS<br>CHALLENGES</div>
+        <div class="challenges-underline">
+          <div class="challenges-underline-line"></div>
+        </div>
+      </div>
+
+      <!-- 2x2 grid (first 4 challenges) -->
+      <div class="challenges-grid">
+        <% for (var i=0; i < Math.min(d.challenges.length, 4); i++) { %>
+          <div class="challenge-card">
+            <div class="challenge-card-top">
+              <div class="challenge-card-icon">
+                <%= d.challenges[i].icon || '⚡' %>
+              </div>
+              <div class="challenge-card-content">
+                <h3>
+                  <%= d.challenges[i].title %>
+                </h3>
+              </div>
+            </div>
+            <div class="challenge-card-content">
+              <p>
+                <%= d.challenges[i].desc %>
+              </p>
+            </div>
+          </div>
+          <% } %>
+      </div>
+
+      <!-- 5th card centered -->
+      <% if (d.challenges.length>= 5) { %>
+        <div class="challenges-center">
+          <div class="challenge-card">
+            <div class="challenge-card-top">
+              <div class="challenge-card-icon">
+                <%= d.challenges[4].icon || '⚡' %>
+              </div>
+              <div class="challenge-card-content">
+                <h3>
+                  <%= d.challenges[4].title %>
+                </h3>
+              </div>
+            </div>
+            <div class="challenge-card-content">
+              <p>
+                <%= d.challenges[4].desc %>
+              </p>
+            </div>
+          </div>
+        </div>
+        <% } %>
+
+    </div>
+
+    <!-- ===================== PAGE 5: OBJECTIVES & KPI ===================== -->
+    <div class="page page-kpi">
+
+      <!-- Wave left decoration (very subtle) -->
+      <div class="kpi-wave-tl"></div>
+
+      <!-- Dots top center -->
+      <div class="kpi-dots">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Title right-aligned -->
+      <div class="kpi-page-title">
+        <h2>OBJECTIVES &amp; KPI</h2>
+      </div>
+      <div class="kpi-sub">
+        <%= (typeof kpiSubtitle !=='undefined' && kpiSubtitle) ? kpiSubtitle : 'DIGITAL MARKETING' %>
+      </div>
+
+      <div class="kpi-sub-line"></div>
+
+      <div class="kpi-body">
+        <!-- Objectives -->
+        <div class="objectives-box">
+          <div class="objectives-label">Objectives</div>
+          <ul class="objectives-list">
+            <% d.objectives.forEach(function(obj) { %>
+              <li>
+                <%= obj %>
+              </li>
+              <% }); %>
+          </ul>
+        </div>
+
+        <!-- KPI section title -->
+        <div class="kpi-section-title">
+          <span>KPI (KEY PERFORMANCE INDICATOR)</span>
+        </div>
+
+        <!-- 2-column KPI grid -->
+        <div class="kpi-grid">
+          <% d.kpis.forEach(function(kpi) { %>
+            <div class="kpi-item">
+              <div class="kpi-bubble">
+                <%= kpi.label %>
+              </div>
+              <div class="kpi-item-desc">
+                <%= kpi.desc %>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================== PAGE 6: WORKFLOW ===================== -->
+    <div class="page page-workflow">
+
+      <!-- Top dots -->
+      <div class="wf-dots"><span></span><span></span><span></span></div>
+
+      <!-- Title -->
+      <div class="wf-header">
+        <div class="wf-title-row">
+          <div class="wf-title-dot"></div>
+          <h2 class="wf-title">WORKFLOW</h2>
+        </div>
+        <div class="wf-sub-row">
+          <div class="wf-sub-line"></div>
+          <span class="wf-subtitle">
+            <%= (typeof workflowLabel !=='undefined' && workflowLabel) ? workflowLabel : 'DIGITAL MARKETING' %>
+          </span>
+        </div>
+        <p class="wf-tagline"><em>
+            <%= (typeof workflow !=='undefined' && workflow && workflow.subtitle) ? workflow.subtitle
+              : 'Alur kerja untuk mengoptimalkan campaign bisnis anda' %>
+          </em></p>
+      </div>
+
+
+      <!-- Zigzag steps -->
+      <% var wfSteps; if (typeof workflow !=='undefined' && workflow && workflow.steps && workflow.steps.length> 0) {
+        wfSteps = workflow.steps.slice(0, 5);
+        } else {
+        wfSteps = [
+        { num: 1, label: 'Onboarding dan audit awal', desc: 'Pengumpulan data dan pemahaman kondisi brand' },
+        { num: 2, label: 'Strategy alignment', desc: 'Penentuan arah strategi dan prioritas' },
+        { num: 3, label: 'Implementasi dan testing', desc: 'Implementasi campaign dan creative testing' },
+        { num: 4, label: 'Evaluasi rutin', desc: 'Evaluasi dan penyesuaian berdasarkan performa' },
+        { num: 5, label: 'Optimization dan scaling', desc: 'Insight dan rekomendasi pengembangan' }
+        ];
+        }
+        %>
+
+
+        <div class="wf-zigzag">
+          <% wfSteps.forEach(function(s, idx) { %>
+            <% if (idx> 0) { %>
+              <div class="wf-connector <%= idx % 2 === 0 ? '' : 'alt-conn' %>"></div>
+              <% } %>
+                <div class="wf-step-row <%= idx % 2 === 1 ? 'alt' : '' %>">
+                  <div class="wf-circle">
+                    <%= s.num %>
+                  </div>
+                  <div class="wf-step-content">
+                    <div class="wf-label-pill">
+                      <%= s.label %>
+                    </div>
+                    <div class="wf-step-desc">
+                      <%= s.desc %>
+                    </div>
+                  </div>
+                </div>
+                <% }); %>
+        </div>
+
+        <!-- Footer geometric -->
+        <div class="wf-footer">
+          <div class="wf-diamond wf-d1"></div>
+          <div class="wf-diamond wf-d2"></div>
+          <div class="wf-diamond wf-d3"></div>
+        </div>
+
+    </div>
+
+    <!-- ===================== PAGE 7: DIGIVISE APPROACH ===================== -->
+    <div class="page page-approach">
+
+      <!-- Decorative wavy lines right side -->
+      <div
+        style="position:absolute;top:60px;right:0;width:90px;height:220px;overflow:hidden;opacity:0.25;pointer-events:none;">
+        <svg viewBox="0 0 90 220" xmlns="http://www.w3.org/2000/svg" width="90" height="220">
+          <path d="M90,10 Q50,50 70,100 Q90,150 50,200 Q30,220 0,220" fill="none" stroke="#F7931E" stroke-width="2" />
+          <path d="M90,30 Q50,70 70,120 Q90,170 50,220" fill="none" stroke="#F7931E" stroke-width="1.5" />
+          <path d="M90,50 Q55,90 70,140 Q90,185 55,220" fill="none" stroke="#F7931E" stroke-width="1" />
+        </svg>
+      </div>
+
+      <!-- Dots top center -->
+      <div class="ap-dots"><span></span><span></span><span></span></div>
+
+      <!-- Icon top left -->
+      <div class="ap-icon-tr">📋</div>
+
+      <!-- Header -->
+      <div class="ap-header">
+        <h2 class="ap-title">DIGIVISE<br>APPROACH</h2>
+        <p class="ap-subtitle">
+          <%= (typeof approach !=='undefined' && approach && approach.subtitle) ? approach.subtitle
+            : 'Cara kami sederhana: <strong>jelas arahnya, rapi prosesnya, dan bisa diukur hasilnya.</strong>' %>
+        </p>
+      </div>
+
+      <!-- Approach bullet pill rows -->
+      <div class="ap-points">
+        <% var apPoints; if (typeof approach !=='undefined' && approach && approach.points && approach.points.length> 0)
+          {
+          apPoints = approach.points;
+          } else {
+          apPoints = [
+          'Pendekatan DIG',
+          'Fokus pada pertumbuhan bisnis',
+          'Proses yang konsisten',
+          'Berperan sebagai partner strategis, bukan sekadar eksekutor'
+          ];
+          }
+          apPoints.forEach(function(pt) {
+          %>
+          <div class="ap-point-row">
+            <div class="ap-bullet"></div>
+            <div class="ap-pill">
+              <%= pt %>
+            </div>
+          </div>
+          <% }); %>
+      </div>
+
+      <!-- Footer text -->
+      <div class="ap-footer-text">
+        <%= (typeof approach !=='undefined' && approach && approach.footer) ? approach.footer
+          : 'Kami percaya bahwa digital marketing yang efektif dibangun dari strategi yang tepat, eksekusi yang disiplin, dan evaluasi yang konsisten.'
+          %>
+      </div>
+
+    </div>
+
+    <!-- ===================== PAGE 8: SCOPE OF WORK ===================== -->
+    <div class="page page-scope">
+
+      <!-- Decorative waves top left + bottom right -->
+      <div class="sc-wave-tl">
+        <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" class="wave-svg">
+          <path d="M0,0 Q40,40 20,80 Q0,120 40,140 L0,140 Z" fill="none" stroke="#00C853" stroke-width="1.5"
+            opacity="0.5" />
+          <path d="M0,15 Q50,50 30,90 Q10,125 55,140 L0,140 Z" fill="none" stroke="#00C853" stroke-width="1.5"
+            opacity="0.4" />
+          <path d="M0,30 Q60,60 40,100 Q20,130 70,140 L0,140 Z" fill="none" stroke="#8DC63F" stroke-width="1.2"
+            opacity="0.35" />
+        </svg>
+      </div>
+      <div class="sc-wave-br">
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" class="wave-svg">
+          <path d="M160,160 Q120,120 140,80 Q160,40 120,0 L160,0 Z" fill="none" stroke="#00C853" stroke-width="1.5"
+            opacity="0.5" />
+          <path d="M160,145 Q110,110 130,70 Q150,30 105,5 L160,0 Z" fill="none" stroke="#8DC63F" stroke-width="1.2"
+            opacity="0.4" />
+        </svg>
+      </div>
+
+      <!-- Title header -->
+      <div class="sc-title-band">
+        <div class="sc-dots-tl"></div>
+        <h2 class="sc-title">SCOPE OF WORK</h2>
+        <p class="sc-sub"><em>
+            <%= (typeof resolvedScopeSubtitle !=='undefined' && resolvedScopeSubtitle) ? resolvedScopeSubtitle
+              : 'Digital Marketing' %>
+          </em></p>
+      </div>
+
+
+      <!-- Legend: included / optional / phase2 -->
+      <div class="sc-legend">
+        <div class="sc-legend-item">
+          <div class="sc-badge-num sc-num-purple">01</div>
+          <span class="sc-badge sc-badge-purple">INCLUDED:</span>
+          <span class="sc-legend-text">Termasuk dalam scope kerja awal</span>
+        </div>
+        <div class="sc-legend-item sc-legend-indent1">
+          <div class="sc-badge-num sc-num-purple">02</div>
+          <span class="sc-badge sc-badge-purple">OPTIONAL:</span>
+          <span class="sc-legend-text">Dapat ditambahkan sesuai kebutuhan</span>
+        </div>
+        <div class="sc-legend-item sc-legend-indent2">
+          <div class="sc-badge-num sc-num-orange">03</div>
+          <span class="sc-badge sc-badge-orange">PHASE 2</span>
+          <div class="sc-legend-arrow">
+            <span class="sc-legend-text">Direkomendasikan untuk tahap lanjutan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scope box -->
+      <div class="sc-box">
+        <% var scopeCategories; if (typeof resolvedScopeCategories !=='undefined' && resolvedScopeCategories &&
+          resolvedScopeCategories.length> 0) {
+          scopeCategories = resolvedScopeCategories;
+          } else if (typeof scopeOfWork !== 'undefined' && scopeOfWork && scopeOfWork.categories) {
+          scopeCategories = scopeOfWork.categories;
+          } else {
+          scopeCategories = [
+          { title: 'STRATEGY + ANALYSIS', items: [
+          { text: 'Audit performa akun dan data historis', tag: 'INCLUDED' },
+          { text: 'Identifikasi produk dan funnel prioritas', tag: 'INCLUDED' },
+          { text: 'Penyusunan strategi berbasis data', tag: 'INCLUDED' },
+          { text: 'Advanced funnel + SKU expansion analysis', tag: 'PHASE 2' }
+          ]},
+          { title: 'CAMPAIGN EXECUTION', items: [
+          { text: 'Setup dan optimasi campaign', tag: 'INCLUDED' },
+          { text: 'Budget dan bid management', tag: 'INCLUDED' },
+          { text: 'Audience dan placement optimization', tag: 'INCLUDED' },
+          { text: 'Scaling agresif multi-campaign', tag: 'PHASE 2' }
+          ]},
+          { title: 'CREATIVE + MESSAGING', items: [
+          { text: 'Penyusunan creative brief', tag: 'INCLUDED' },
+          { text: 'Testing dan iterasi creative', tag: 'INCLUDED' },
+          { text: 'Analisis performa creative', tag: 'INCLUDED' },
+          { text: 'Eksplorasi format creative lanjutan + eksperimen besar', tag: 'OPTIONAL' }
+          ]},
+          { title: 'MONITORING + REPORTING', items: [
+          { text: 'Monitoring performa harian', tag: 'INCLUDED' },
+          { text: 'Insight mingguan', tag: 'INCLUDED' },
+          { text: 'Evaluasi dan penyesuaian strategi bulanan', tag: 'INCLUDED' },
+          { text: 'Dashboard lanjutan + automation reporting', tag: 'OPTIONAL' }
+          ]}
+          ];
+          }
+          scopeCategories.forEach(function(cat) { %>
+
+          <div class="sc-category">
+            <div class="sc-cat-title">
+              <span class="sc-cat-icon">✔</span>
+              <strong>
+                <%= cat.title %>:
+              </strong>
+            </div>
+            <ul class="sc-items">
+              <% cat.items.forEach(function(item) { %>
+                <li>
+                  <%= item.text %>
+                    <span class="sc-tag sc-tag-<%= item.tag.toLowerCase().replace(' ','') %>">
+                      <%= item.tag %>
+                    </span>
+                </li>
+                <% }); %>
+            </ul>
+          </div>
+          <% }); %>
+      </div>
+
+
+    </div>
+
+    <!-- ===================== PAGE 9: PRICING & COMMITMENT ===================== -->
+    <div class="page page-pricing">
+
+      <div class="pr-dots"><span></span><span></span><span></span></div>
+
+      <!-- Header -->
+      <div class="pr-header">
+        <div class="pr-illus">💼📊</div>
+        <div>
+          <h2 class="pr-title">PRICING &amp;<br>COMMITMENT</h2>
+          <div class="pr-underline">
+            <div class="pr-underline-line"></div>
+            <div class="pr-underline-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundling positioning copy (only shown for bundling service type) -->
+      <% if (typeof bundlingCopy !=='undefined' && bundlingCopy) { %>
+        <p style="font-size:12px;color:#555;text-align:center;padding:0 32px 4px;font-style:italic;">
+          <%= bundlingCopy %>
+        </p>
+        <% } %>
+
+          <!-- Pricing cards: Basic + Standard on top row, Premium centered below -->
+
+          <% var pricingPlans; if (typeof pricing !=='undefined' && pricing && pricing.plans && pricing.plans.length> 0)
+            {
+            pricingPlans = pricing.plans;
+            } else {
+            pricingPlans = [
+            {
+            name: 'BASIC PLAN',
+            price: '[Harga Basic Plan]',
+            commitment: 'Flexible month-to-month setup with minimal commitment.',
+            features: [
+            { text: 'Setup campaign awal', included: true },
+            { text: 'Basic optimization', included: true },
+            { text: 'Monthly reporting', included: true },
+            { text: 'Email support', included: true },
+            { text: '1 bulan maintenance', included: true }
+            ]
+            },
+            {
+            name: 'STANDARD PLAN',
+            price: '[Harga Standard Plan]',
+            commitment: 'Six-month commitment for steady growth and results.',
+            features: [
+            { text: 'Everything in Basic', included: true },
+            { text: 'Multi-platform campaign', included: true },
+            { text: 'Weekly reporting', included: true },
+            { text: 'Priority support', included: true },
+            { text: 'Creative consultation', included: true },
+            { text: '3 bulan maintenance', included: true }
+            ]
+            },
+            {
+            name: 'PREMIUM PLAN',
+            price: '[Harga Premium Plan]',
+            commitment: 'Twelve-month commitment for long-term strategic partnership.',
+            features: [
+            { text: 'Everything in Standard', included: true },
+            { text: 'Full campaign management', included: true },
+            { text: 'Daily monitoring', included: true },
+            { text: 'Dedicated account manager', included: true },
+            { text: 'Advanced analytics', included: true },
+            { text: '6 bulan priority support', included: true }
+            ]
+            }
+            ];
+            }
+            var topPlans = pricingPlans.slice(0, 2);
+            var bottomPlans = pricingPlans.slice(2);
+            %>
+
+            <div class="pr-cards">
+              <!-- Top row: first two plans side by side -->
+              <div class="pr-cards-row">
+                <% topPlans.forEach(function(plan) { %>
+                  <div class="pr-card">
+                    <div class="pr-card-header">
+                      <div class="pr-plan-name">
+                        <%= plan.name %>
+                      </div>
+                      <div class="pr-plan-price">
+                        <%= plan.price %>
+                      </div>
+                    </div>
+                    <ul class="pr-features">
+                      <% plan.features.forEach(function(f) { %>
+                        <% if (f.included) { %>
+                          <li><span class="pr-check">✔</span>
+                            <%= f.text %>
+                          </li>
+                          <% } %>
+                            <% }); %>
+                    </ul>
+                    <div class="pr-commit">
+                      <div class="pr-commit-title">COMMITMENT SUMMARY</div>
+                      <div class="pr-commit-desc">
+                        <%= plan.commitment || '' %>
+                      </div>
+                    </div>
+                  </div>
+                  <% }); %>
+              </div>
+
+              <!-- Bottom row: remaining plans (Premium) centered -->
+              <% if (bottomPlans.length> 0) { %>
+                <div class="pr-cards-row">
+                  <% bottomPlans.forEach(function(plan) { %>
+                    <div class="pr-card pr-card-wide">
+                      <div class="pr-card-header">
+                        <div class="pr-plan-name">
+                          <%= plan.name %>
+                        </div>
+                        <div class="pr-plan-price">
+                          <%= plan.price %>
+                        </div>
+                      </div>
+                      <ul class="pr-features">
+                        <% plan.features.forEach(function(f) { %>
+                          <% if (f.included) { %>
+                            <li><span class="pr-check">✔</span>
+                              <%= f.text %>
+                            </li>
+                            <% } %>
+                              <% }); %>
+                      </ul>
+                      <div class="pr-commit">
+                        <div class="pr-commit-title">COMMITMENT SUMMARY</div>
+                        <div class="pr-commit-desc">
+                          <%= plan.commitment || '' %>
+                        </div>
+                      </div>
+                    </div>
+                    <% }); %>
+                </div>
+                <% } %>
+            </div>
+
+    </div>
+
+    <!-- ===================== PAGE 10: TERMS & EXPECTATIONS ===================== -->
+    <div class="page page-terms">
+
+      <!-- Wave top right purple -->
+      <div class="tm-wave-tr">
+        <svg viewBox="0 0 180 160" xmlns="http://www.w3.org/2000/svg" class="wave-svg">
+          <path d="M180,0 Q120,40 150,90 Q180,130 130,160 L180,160 Z" fill="none" stroke="#6C3FC5" stroke-width="1.5"
+            opacity="0.5" />
+          <path d="M180,20 Q110,60 140,105 Q170,140 110,160 L180,160 Z" fill="none" stroke="#6C3FC5" stroke-width="1.5"
+            opacity="0.4" />
+          <path d="M180,40 Q100,80 130,120 Q160,150 90,160 L180,160 Z" fill="none" stroke="#9B59B6" stroke-width="1.2"
+            opacity="0.35" />
+        </svg>
+      </div>
+
+      <!-- Title -->
+      <div class="tm-header">
+        <h2 class="tm-title">Terms &amp; Expectations</h2>
+        <div class="tm-title-line">
+          <div class="tm-line"></div>
+          <div class="tm-line-dot"></div>
+        </div>
+      </div>
+
+      <!-- 2x2 grid -->
+      <% 
+  var termsData; 
+  if (typeof terms !=='undefined' && terms) { 
+    termsData=terms; 
+  } else { 
+    termsData={ 
+      digivise: {
+        title: 'Tanggung Jawab Digivise:', 
+        items: ['Penyusunan strategi + eksekusi', 'Monitoring dan optimasi performa', 'Pelaporan dan insight'] 
+      }, 
+      client: { 
+        title: 'Tanggung Jawab Klien:', 
+        items: ['Penyediaan akses akun + data', 'Approval materi tepat waktu', 'Komunikasi dan kolaborasi aktif'] 
+      } 
+    }; 
+  } 
+%>
+
+        <div class="tm-grid">
+          <!-- Top-left: Digivise responsibility (green) -->
+          <div class="tm-cell tm-cell-green">
+            <div class="tm-cell-icon">👥</div>
+            <div class="tm-cell-title">
+              <%= termsData.digivise.title %>
+            </div>
+            <ul class="tm-cell-list">
+              <% termsData.digivise.items.forEach(function(item) { %>
+                <li>
+                  <%= item %>
+                </li>
+                <% }); %>
+            </ul>
+          </div>
+
+
+          <!-- Top-right: photo placeholder -->
+          <div class="tm-cell tm-cell-photo">
+            <div class="tm-photo-inner">
+              <div class="tm-photo-icon">🖥️</div>
+              <div class="tm-photo-label">Tim Digivise<br>bekerja untuk Anda</div>
+            </div>
+          </div>
+
+          <!-- Bottom-left: photo placeholder -->
+          <div class="tm-cell tm-cell-photo">
+            <div class="tm-photo-inner tm-photo-inner-alt">
+              <div class="tm-photo-icon">🤝</div>
+              <div class="tm-photo-label">Kolaborasi aktif<br>bersama tim klien</div>
+            </div>
+          </div>
+
+          <!-- Bottom-right: Client responsibility (green) -->
+          <div class="tm-cell tm-cell-green">
+            <div class="tm-cell-icon">👤</div>
+            <div class="tm-cell-title">
+              <%= termsData.client.title %>
+            </div>
+            <ul class="tm-cell-list">
+              <% termsData.client.items.forEach(function(item) { %>
+                <li>
+                  <%= item %>
+                </li>
+                <% }); %>
+                  <% if (typeof termsExtraItems !=='undefined' && termsExtraItems && termsExtraItems.length> 0) {
+                    termsExtraItems.forEach(function(extra) { %>
+                    <li>
+                      <%= extra %>
+                    </li>
+                    <% }); } %>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Footer bar -->
+        <div class="tm-footer-bar"></div>
+
+    </div>
+
+
+    <!-- ===================== PAGE 11: THANK YOU ===================== -->
+    <div class="page page-thankyou">
+
+      <!-- Wave top right -->
+      <div class="ty-wave-tr">
+        <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" width="320" height="280">
+          <!-- Layered spiral waves - green lime tones -->
+          <path d="M320,0 Q240,60 280,130 Q320,200 240,280 L320,280 Z" fill="none" stroke="#C8E63A" stroke-width="1"
+            opacity="0.6" />
+          <path d="M320,0 Q230,70 270,140 Q310,210 220,280 L320,280 Z" fill="none" stroke="#8DC63F" stroke-width="1"
+            opacity="0.5" />
+          <path d="M320,10 Q220,80 260,150 Q300,215 200,280 L320,280 Z" fill="none" stroke="#C8E63A" stroke-width="1"
+            opacity="0.45" />
+          <path d="M320,20 Q210,90 250,158 Q290,220 185,280 L320,280 Z" fill="none" stroke="#8DC63F" stroke-width="0.8"
+            opacity="0.4" />
+          <path d="M320,30 Q200,100 240,165 Q280,225 170,280 L320,280 Z" fill="none" stroke="#C8E63A" stroke-width="0.8"
+            opacity="0.35" />
+          <path d="M320,40 Q190,110 230,172 Q270,230 155,280 L320,280 Z" fill="none" stroke="#8DC63F" stroke-width="0.8"
+            opacity="0.3" />
+          <path d="M310,0 Q235,55 272,122 Q315,192 230,278 L310,280 Z" fill="none" stroke="#C8E63A" stroke-width="0.7"
+            opacity="0.28" />
+          <path d="M300,0 Q225,50 265,118 Q308,188 218,276 L300,280 Z" fill="none" stroke="#8DC63F" stroke-width="0.7"
+            opacity="0.25" />
+          <path d="M290,0 Q215,45 258,114 Q300,184 208,274 L290,280 Z" fill="none" stroke="#C8E63A" stroke-width="0.6"
+            opacity="0.22" />
+          <path d="M280,0 Q205,40 252,110 Q294,180 199,272 L280,280 Z" fill="none" stroke="#8DC63F" stroke-width="0.6"
+            opacity="0.2" />
+          <path d="M270,0 Q196,36 246,107 Q287,177 190,270 L270,280 Z" fill="none" stroke="#C8E63A" stroke-width="0.5"
+            opacity="0.18" />
+          <path d="M260,0 Q188,32 240,104 Q280,174 182,268 L260,280 Z" fill="none" stroke="#8DC63F" stroke-width="0.5"
+            opacity="0.16" />
+        </svg>
+      </div>
+
+      <!-- Wave bottom left -->
+      <div class="ty-wave-bl">
+        <svg viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" width="280" height="260">
+          <path d="M0,260 Q80,200 40,130 Q0,60 80,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="1"
+            opacity="0.6" />
+          <path d="M0,260 Q90,190 50,122 Q10,55 90,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="1"
+            opacity="0.5" />
+          <path d="M0,250 Q100,182 60,115 Q20,50 100,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="1"
+            opacity="0.45" />
+          <path d="M0,240 Q110,175 68,108 Q28,45 108,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="0.8"
+            opacity="0.4" />
+          <path d="M0,230 Q118,168 76,102 Q36,40 116,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="0.8"
+            opacity="0.35" />
+          <path d="M0,220 Q125,162 84,96 Q44,36 122,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="0.8"
+            opacity="0.3" />
+          <path d="M0,210 Q132,156 92,90 Q52,32 128,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="0.7"
+            opacity="0.25" />
+          <path d="M0,200 Q138,150 98,85 Q58,28 133,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="0.7"
+            opacity="0.22" />
+          <path d="M0,190 Q144,145 104,80 Q64,25 138,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="0.6"
+            opacity="0.2" />
+          <path d="M0,180 Q150,140 110,76 Q70,22 143,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="0.6"
+            opacity="0.18" />
+          <path d="M0,170 Q155,135 115,72 Q75,18 147,0 L0,0 Z" fill="none" stroke="#C8E63A" stroke-width="0.5"
+            opacity="0.16" />
+          <path d="M0,160 Q160,130 120,68 Q80,16 150,0 L0,0 Z" fill="none" stroke="#8DC63F" stroke-width="0.5"
+            opacity="0.14" />
+        </svg>
+      </div>
+
+      <!-- Content -->
+      <div class="ty-content">
+        <div class="ty-heading">THANK YOU</div>
+        <p class="ty-subtitle">
+          Kami yakin kerja sama ini dapat membantu brand Anda tumbuh secara terukur dan berkelanjutan.
+          Untuk itu, kami menyarankan diskusi lanjutan sebelum implementasi dimulai.
+        </p>
+
+        <div class="ty-contacts">
+          <!-- Phone -->
+          <div class="ty-contact-item">
+            <div class="ty-contact-icon">📞</div>
+            <div class="ty-contact-label">+62 877-2277-7702</div>
+          </div>
+          <!-- Website -->
+          <div class="ty-contact-item">
+            <div class="ty-contact-icon">🌐</div>
+            <div class="ty-contact-label">digiviseeducation.com</div>
+          </div>
+          <!-- Location -->
+          <div class="ty-contact-item">
+            <div class="ty-contact-icon">📍</div>
+            <div class="ty-contact-label">Arcamanik, Kota Bandung</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+</body>
+
+</html>

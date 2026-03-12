@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Challenges Redesign</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .text-dark-purple {
+      color: #2D1B4D;
+    }
+    
+    .bg-orange-brand {
+      background-color: #F27F1B;
+    }
+  </style>
+<style data-purpose="layout-adjustments">
+    .page-container {
+      width: 1280px;
+      height: 2293px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 120px 60px;
+      position: relative;
+      overflow: hidden;
+      background-color: #F8FAFC;
+    }
+
+    .challenge-card {
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(242, 127, 27, 0.1);
+    }
+    
+    .challenge-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(242, 127, 27, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 flex justify-center items-start">
+<!-- BEGIN: Main Page Container -->
+<main class="page-container shadow-2xl relative">
+<!-- Background Decorative Element -->
+
+<!-- BEGIN: Header Section -->
+<header class="text-center mb-32 z-10 w-full" data-purpose="page-header">
+<h1 class="text-dark-purple text-8xl font-black tracking-tighter uppercase mb-8">
+        Business Challenges
+      </h1>
+<!-- The orange underline decoration -->
+<div class="mx-auto w-48 h-3 bg-orange-brand rounded-full"></div>
+</header>
+<!-- END: Header Section -->
+<!-- BEGIN: Grid Content -->
+<section class="grid grid-cols-2 gap-12 max-w-7xl mx-auto w-full z-10" data-purpose="challenges-grid">
+<!-- Card 1: Iklan -->
+<div class="challenge-card bg-orange-brand rounded-[60px] p-16 text-white shadow-2xl shadow-orange-900/10" data-purpose="challenge-item">
+<div class="flex items-center gap-6 mb-8">
+<div class="p-4 bg-white/20 rounded-2xl">
+<!-- Loudspeaker Icon -->
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+</div>
+<h2 class="text-5xl font-extrabold uppercase tracking-tight">Iklan</h2>
+</div>
+<p class="text-3xl leading-snug font-medium opacity-95">
+          Iklan aktif namun performa cenderung stagnan
+        </p>
+</div>
+<!-- Card 2: Budget -->
+<div class="challenge-card bg-orange-brand rounded-[60px] p-16 text-white shadow-2xl shadow-orange-900/10" data-purpose="challenge-item">
+<div class="flex items-center gap-6 mb-8">
+<div class="p-4 bg-white/20 rounded-2xl">
+<!-- Cash/Budget Icon -->
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+</div>
+<h2 class="text-5xl font-extrabold uppercase tracking-tight">Budget</h2>
+</div>
+<p class="text-3xl leading-snug font-medium opacity-95">
+          Budget meningkat tanpa peningkatan profit sepadan
+        </p>
+</div>
+<!-- Card 3: Data -->
+<div class="challenge-card bg-orange-brand rounded-[60px] p-16 text-white shadow-2xl shadow-orange-900/10" data-purpose="challenge-item">
+<div class="flex items-center gap-6 mb-8">
+<div class="p-4 bg-white/20 rounded-2xl">
+<!-- Data/Clipboard Icon -->
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect></svg>
+</div>
+<h2 class="text-5xl font-extrabold uppercase tracking-tight">Data</h2>
+</div>
+<p class="text-3xl leading-snug font-medium opacity-95">
+          Banyak data tersedia tetapi minim insight actionable
+        </p>
+</div>
+<!-- Card 4: Scaling -->
+<div class="challenge-card bg-orange-brand rounded-[60px] p-16 text-white shadow-2xl shadow-orange-900/10" data-purpose="challenge-item">
+<div class="flex items-center gap-6 mb-8">
+<div class="p-4 bg-white/20 rounded-2xl">
+<!-- Scaling/Chart Icon -->
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>
+</div>
+<h2 class="text-5xl font-extrabold uppercase tracking-tight">Scaling</h2>
+</div>
+<p class="text-3xl leading-snug font-medium opacity-95">
+          Scaling dilakukan tanpa framework yang jelas
+        </p>
+</div>
+<!-- Card 5: Evaluasi (Centered below grid) -->
+<div class="col-span-2 flex justify-center mt-4">
+<div class="challenge-card bg-orange-brand rounded-[60px] p-16 text-white shadow-2xl shadow-orange-900/10 w-[584px]" data-purpose="challenge-item">
+<div class="flex items-center gap-6 mb-8">
+<div class="p-4 bg-white/20 rounded-2xl">
+<!-- Search/Evaluasi Icon -->
+<svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+</div>
+<h2 class="text-5xl font-extrabold uppercase tracking-tight">Evaluasi</h2>
+</div>
+<p class="text-3xl leading-snug font-medium opacity-95">
+            Evaluasi performa masih reaktif, bukan sistematis
+          </p>
+</div>
+</div>
+</section>
+<!-- END: Grid Content -->
+<!-- Spacer to fill vertical space as per requested dimensions -->
+
+</main>
+<!-- END: Main Page Container -->
+</body></html>
