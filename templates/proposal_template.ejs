@@ -21,12 +21,22 @@
       --white: #FFFFFF;
       --gray: #F5F5F5;
       --text-dark: #1A1A2E;
+      /* Semantic tokens for text contrast (WCAG AA 4.5:1) */
+      --text-body: #374151;
+      --text-muted: #4B5563;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    /* SVG icons inherit parent color and scale cleanly */
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     body {
@@ -237,8 +247,8 @@
     .exec-stat-card {
       flex: 1;
       background: var(--orange);
-      border-radius: 22px;
-      padding: 32px 24px;
+      border-radius: 28px;
+      padding: 36px 24px;
       color: var(--white);
       text-align: center;
     }
@@ -263,7 +273,7 @@
     }
 
     .exec-stat-label {
-      font-size: 11px;
+      font-size: 12px;
       opacity: 0.85;
       font-weight: 600;
       letter-spacing: 0.5px;
@@ -281,9 +291,9 @@
 
     .exec-desc {
       font-family: 'Montserrat', sans-serif;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
-      line-height: 1.85;
+      line-height: 1.65;
       color: var(--text-dark);
     }
 
@@ -297,7 +307,7 @@
     .exec-badge {
       background: var(--green);
       color: var(--white);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 1px;
       padding: 8px 18px;
@@ -324,7 +334,7 @@
 
     .context-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 38px;
+      font-size: 34px;
       font-weight: 900;
       color: var(--purple);
       line-height: 1.05;
@@ -365,14 +375,14 @@
     .context-desc {
       font-size: 13.5px;
       line-height: 1.65;
-      color: #444;
+      color: var(--text-body);
       text-align: justify;
       margin-bottom: 18px;
     }
 
     .context-findings {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
@@ -382,21 +392,22 @@
       align-items: center;
       gap: 16px;
       background: var(--green-lime);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 20px 24px;
       position: relative;
     }
 
     .finding-icon-circle {
-      width: 60px;
-      height: 60px;
-      min-width: 60px;
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
       background: rgba(255, 255, 255, 0.55);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
+      color: var(--text-dark);
       border: 2px solid rgba(0, 0, 0, 0.07);
     }
 
@@ -416,7 +427,7 @@
 
     .finding-desc {
       font-size: 12.5px;
-      color: #333;
+      color: var(--text-dark);
       line-height: 1.45;
     }
 
@@ -478,7 +489,7 @@
 
     .challenge-card {
       background: var(--orange);
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 28px 24px;
       display: flex;
       flex-direction: column;
@@ -493,14 +504,15 @@
     }
 
     .challenge-card-icon {
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      width: 38px;
-      height: 38px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 19px;
+      color: var(--white);
       flex-shrink: 0;
     }
 
@@ -614,8 +626,8 @@
     }
 
     .objectives-box {
-      border: 2px solid var(--orange);
-      border-radius: 14px;
+      border: 3px solid var(--orange);
+      border-radius: 16px;
       position: relative;
       margin-bottom: 24px;
       background: rgba(255, 255, 255, 0.6);
@@ -691,9 +703,9 @@
       background: var(--green);
       color: var(--text-dark);
       font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 20px;
       display: inline-block;
       width: fit-content;
@@ -701,7 +713,7 @@
 
     .kpi-item-desc {
       font-size: 12.5px;
-      color: #555;
+      color: var(--text-muted);
       line-height: 1.5;
       padding: 0 4px;
     }
@@ -804,7 +816,7 @@
 
     .wf-subtitle {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 3px;
       color: var(--orange);
@@ -812,7 +824,7 @@
 
     .wf-tagline {
       font-size: 13px;
-      color: #555;
+      color: var(--text-muted);
       font-style: italic;
       padding-left: 4px;
     }
@@ -870,9 +882,9 @@
       background: var(--green);
       color: var(--text-dark);
       font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 8px 18px;
+      padding: 10px 20px;
       border-radius: 20px;
       display: inline-block;
       width: fit-content;
@@ -883,8 +895,8 @@
     }
 
     .wf-step-desc {
-      font-size: 12.5px;
-      color: #555;
+      font-size: 13px;
+      color: var(--text-muted);
       line-height: 1.5;
       margin-top: 4px;
     }
@@ -1002,7 +1014,7 @@
 
     .ap-subtitle {
       font-size: 14px;
-      color: #333;
+      color: var(--text-dark);
       margin-top: 14px;
       max-width: 500px;
       line-height: 1.7;
@@ -1034,13 +1046,13 @@
     }
 
     .ap-pill {
-      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      background: var(--purple-light);
       color: var(--white);
       font-family: 'Montserrat', sans-serif;
       font-size: 15px;
       font-weight: 600;
-      padding: 16px 28px;
-      border-radius: 14px;
+      padding: 18px 28px;
+      border-radius: 20px;
       flex: 1;
     }
 
@@ -1050,7 +1062,7 @@
       left: 56px;
       right: 56px;
       font-size: 13.5px;
-      color: #555;
+      color: var(--text-muted);
       line-height: 1.7;
     }
 
@@ -1110,8 +1122,9 @@
     .sc-legend {
       padding: 8px 56px 14px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      flex-direction: row;
+      gap: 24px;
+      justify-content: flex-start;
     }
 
     .sc-legend-item {
@@ -1121,11 +1134,11 @@
     }
 
     .sc-legend-indent1 {
-      padding-left: 20px;
+      padding-left: 0;
     }
 
     .sc-legend-indent2 {
-      padding-left: 40px;
+      padding-left: 0;
     }
 
     .sc-badge-num {
@@ -1167,7 +1180,7 @@
 
     .sc-legend-text {
       font-size: 11px;
-      color: #555;
+      color: var(--text-muted);
     }
 
     .sc-legend-arrow {
@@ -1178,14 +1191,18 @@
 
     .sc-box {
       margin: 0 48px 16px;
-      border: 2px solid #EBEBEB;
-      border-radius: 16px;
-      padding: 18px 22px;
-      background: #FAFAFA;
+      border: 1px solid #E5E7EB;
+      border-radius: 20px;
+      padding: 24px 28px;
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 32px;
     }
 
     .sc-category {
-      margin-bottom: 14px;
+      margin-bottom: 0;
     }
 
     .sc-category:last-child {
@@ -1196,7 +1213,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #F3F4F6;
     }
 
     .sc-cat-icon {
@@ -1208,20 +1227,21 @@
       font-size: 13px;
       color: var(--purple);
       font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
     .sc-items {
       list-style: none;
-      padding-left: 24px;
+      padding-left: 0;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .sc-items li {
-      font-size: 11.5px;
-      color: #444;
+      font-size: 12px;
+      color: var(--text-body);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1317,10 +1337,10 @@
 
     .pr-cards {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 12px;
       padding: 10px 36px 16px;
-      align-items: center;
+      align-items: stretch;
     }
 
     .pr-cards-row {
@@ -1335,14 +1355,15 @@
       flex-direction: column;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
       flex: 1;
-      max-width: 340px;
+      max-width: none;
     }
 
     .pr-card-wide {
-      max-width: 560px;
+      max-width: none;
       width: 100%;
+      flex: 1;
     }
 
     .pr-card-header {
@@ -1413,7 +1434,7 @@
 
     .pr-commit-desc {
       font-size: 11px;
-      color: #444;
+      color: var(--text-body);
       line-height: 1.45;
     }
 
@@ -1477,8 +1498,8 @@
     }
 
     .tm-cell {
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 20px;
+      padding: 22px;
     }
 
     .tm-cell-green {
@@ -1500,8 +1521,8 @@
 
     .tm-photo-inner-alt {
       background: #EEE;
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 18px;
     }
 
     .tm-photo-icon {
@@ -1515,8 +1536,8 @@
     }
 
     .tm-cell-icon {
-      font-size: 30px;
-      margin-bottom: 10px;
+      font-size: 28px;
+      margin-bottom: 8px;
     }
 
     .tm-cell-title {
@@ -1534,9 +1555,9 @@
     .tm-cell-list li {
       font-size: 13px;
       color: rgba(255, 255, 255, 0.92);
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      line-height: 1.45;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      line-height: 1.4;
     }
 
     .tm-cell-list li:last-child {
@@ -1583,7 +1604,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      padding: 40px 80px;
+      padding: 36px 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1602,19 +1623,19 @@
 
     .ty-subtitle {
       font-family: 'Montserrat', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
       color: var(--purple);
-      line-height: 1.75;
+      line-height: 1.65;
       max-width: 440px;
-      margin-bottom: 52px;
+      margin-bottom: 44px;
     }
 
     .ty-contacts {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .ty-contact-item {
@@ -1625,25 +1646,66 @@
     }
 
     .ty-contact-icon {
-      width: 56px;
-      height: 56px;
+      width: 50px;
+      height: 50px;
       background: var(--orange);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
     }
 
     .ty-contact-label {
       font-family: 'Inter', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--purple);
       font-weight: 500;
     }
   </style>
 
 <body>
+  <%
+  /* ── SVG ICON HELPER (replaces emojis per ui-ux-pro-max skill rules) ── */
+  var svgIcons = {
+    'revenue':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+    'campaign':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    'performa':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    'evaluasi':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    'iklan':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+    'budget':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+    'data':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    'scaling':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    'search':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    'clipboard':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>',
+    'briefcase':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    'chart':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
+    'team':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    'monitor':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    'handshake':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a4 4 0 0 0 8 0c0-1.5-.7-2.8-2-3.4"/><path d="M13 7a4 4 0 0 0-8 0c0 1.5.7 2.8 2 3.4"/><path d="M9.2 9.3L15 15"/><path d="M15 9.3L9.2 15"/></svg>',
+    'user':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    'phone':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    'globe':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    'mappin':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    'check':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    'zap':         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    'default':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+  };
+
+  /* Map common emoji to SVG key */
+  var emojiToSvg = {
+    '💰': 'revenue', '📢': 'campaign', '📊': 'performa', '🔍': 'evaluasi',
+    '📣': 'iklan', '💵': 'budget', '📋': 'data', '📈': 'scaling', '🔎': 'search',
+    '💼': 'briefcase', '👥': 'team', '🖥️': 'monitor', '🤝': 'handshake', '👤': 'user',
+    '📞': 'phone', '🌐': 'globe', '📍': 'mappin', '⚡': 'zap', '✔': 'check'
+  };
+
+  function renderIcon(emojiOrKey) {
+    var key = emojiToSvg[emojiOrKey] || emojiOrKey;
+    return svgIcons[key] || svgIcons['default'];
+  }
+  %>
+
   <% /* ── MODULE VARIABLES ── */ /* modules, serviceType, isDigital, isCreative are injected by generate_proposal.js */
     var _modules=(typeof modules !=='undefined' && modules) ? modules : { digital: true, creative: false }; var d={};
     d.clientName=clientName || 'Nama Klien' ; d.tagline=tagline || 'DIGIVISE EDUCATION' ; d.stats=stats || {
@@ -1658,20 +1720,20 @@
     d.keyFindings = (typeof keyFindings !== 'undefined' && keyFindings && keyFindings.length > 0)
     ? keyFindings
     : [
-    { icon: '💰', label: 'Revenue', desc: '' },
-    { icon: '📢', label: 'Campaign', desc: '' },
-    { icon: '📊', label: 'Performa', desc: '' },
-    { icon: '🔍', label: 'Evaluasi', desc: '' }
+    { icon: 'revenue', label: 'Revenue', desc: '' },
+    { icon: 'campaign', label: 'Campaign', desc: '' },
+    { icon: 'performa', label: 'Performa', desc: '' },
+    { icon: 'evaluasi', label: 'Evaluasi', desc: '' }
     ];
 
     d.challenges = (typeof challenges !== 'undefined' && challenges && challenges.length > 0)
     ? challenges
     : [
-    { icon: '📣', title: 'IKLAN', desc: 'Iklan aktif namun performa cenderung stagnan' },
-    { icon: '💵', title: 'BUDGET', desc: 'Budget meningkat tanpa peningkatan profit sepadan' },
-    { icon: '📋', title: 'DATA', desc: 'Banyak data tersedia tetapi minim insight actionable' },
-    { icon: '📈', title: 'SCALLING', desc: 'Scaling dilakukan tanpa framework yang jelas' },
-    { icon: '🔎', title: 'EVALUASI', desc: 'Evaluasi performa masih reaktif, bukan sistematis' }
+    { icon: 'iklan', title: 'IKLAN', desc: 'Iklan aktif namun performa cenderung stagnan' },
+    { icon: 'budget', title: 'BUDGET', desc: 'Budget meningkat tanpa peningkatan profit sepadan' },
+    { icon: 'data', title: 'DATA', desc: 'Banyak data tersedia tetapi minim insight actionable' },
+    { icon: 'scaling', title: 'SCALLING', desc: 'Scaling dilakukan tanpa framework yang jelas' },
+    { icon: 'search', title: 'EVALUASI', desc: 'Evaluasi performa masih reaktif, bukan sistematis' }
     ];
 
     d.objectives = (typeof objectives !== 'undefined' && objectives && objectives.length > 0)
@@ -1828,7 +1890,7 @@
           <% d.keyFindings.forEach(function(f, i) { %>
             <div class="finding-item">
               <div class="finding-icon-circle">
-                <%= f.icon %>
+                <%- renderIcon(f.icon) %>
               </div>
               <div class="finding-text">
                 <div class="finding-label">
@@ -1861,7 +1923,7 @@
           <div class="challenge-card">
             <div class="challenge-card-top">
               <div class="challenge-card-icon">
-                <%= d.challenges[i].icon || '⚡' %>
+                <%- renderIcon(d.challenges[i].icon || '⚡') %>
               </div>
               <div class="challenge-card-content">
                 <h3>
@@ -1884,7 +1946,7 @@
           <div class="challenge-card">
             <div class="challenge-card-top">
               <div class="challenge-card-icon">
-                <%= d.challenges[4].icon || '⚡' %>
+                <%- renderIcon(d.challenges[4].icon || '⚡') %>
               </div>
               <div class="challenge-card-content">
                 <h3>
@@ -2047,7 +2109,7 @@
       <div class="ap-dots"><span></span><span></span><span></span></div>
 
       <!-- Icon top left -->
-      <div class="ap-icon-tr">📋</div>
+      <div class="ap-icon-tr"><%- svgIcons['clipboard'] %></div>
 
       <!-- Header -->
       <div class="ap-header">
@@ -2185,7 +2247,7 @@
 
           <div class="sc-category">
             <div class="sc-cat-title">
-              <span class="sc-cat-icon">✔</span>
+              <span class="sc-cat-icon"><%- svgIcons['check'] %></span>
               <strong>
                 <%= cat.title %>:
               </strong>
@@ -2214,7 +2276,7 @@
 
       <!-- Header -->
       <div class="pr-header">
-        <div class="pr-illus">💼📊</div>
+        <div class="pr-illus"><%- svgIcons['briefcase'] %> <%- svgIcons['chart'] %></div>
         <div>
           <h2 class="pr-title">PRICING &amp;<br>COMMITMENT</h2>
           <div class="pr-underline">
@@ -2278,74 +2340,36 @@
             }
             ];
             }
-            var topPlans = pricingPlans.slice(0, 2);
-            var bottomPlans = pricingPlans.slice(2);
             %>
 
             <div class="pr-cards">
-              <!-- Top row: first two plans side by side -->
-              <div class="pr-cards-row">
-                <% topPlans.forEach(function(plan) { %>
-                  <div class="pr-card">
-                    <div class="pr-card-header">
-                      <div class="pr-plan-name">
-                        <%= plan.name %>
-                      </div>
-                      <div class="pr-plan-price">
-                        <%= plan.price %>
-                      </div>
+              <% pricingPlans.forEach(function(plan) { %>
+                <div class="pr-card">
+                  <div class="pr-card-header">
+                    <div class="pr-plan-name">
+                      <%= plan.name %>
                     </div>
-                    <ul class="pr-features">
-                      <% plan.features.forEach(function(f) { %>
-                        <% if (f.included) { %>
-                          <li><span class="pr-check">✔</span>
-                            <%= f.text %>
-                          </li>
-                          <% } %>
-                            <% }); %>
-                    </ul>
-                    <div class="pr-commit">
-                      <div class="pr-commit-title">COMMITMENT SUMMARY</div>
-                      <div class="pr-commit-desc">
-                        <%= plan.commitment || '' %>
-                      </div>
+                    <div class="pr-plan-price">
+                      <%= plan.price %>
                     </div>
                   </div>
-                  <% }); %>
-              </div>
-
-              <!-- Bottom row: remaining plans (Premium) centered -->
-              <% if (bottomPlans.length> 0) { %>
-                <div class="pr-cards-row">
-                  <% bottomPlans.forEach(function(plan) { %>
-                    <div class="pr-card pr-card-wide">
-                      <div class="pr-card-header">
-                        <div class="pr-plan-name">
-                          <%= plan.name %>
-                        </div>
-                        <div class="pr-plan-price">
-                          <%= plan.price %>
-                        </div>
-                      </div>
-                      <ul class="pr-features">
-                        <% plan.features.forEach(function(f) { %>
-                          <% if (f.included) { %>
-                            <li><span class="pr-check">✔</span>
-                              <%= f.text %>
-                            </li>
-                            <% } %>
-                              <% }); %>
-                      </ul>
-                      <div class="pr-commit">
-                        <div class="pr-commit-title">COMMITMENT SUMMARY</div>
-                        <div class="pr-commit-desc">
-                          <%= plan.commitment || '' %>
-                        </div>
-                      </div>
-                    </div>
+                  <ul class="pr-features">
+                    <% plan.features.forEach(function(f) { %>
+                      <% if (f.included) { %>
+                        <li><span class="pr-check"><%- svgIcons['check'] %></span>
+                          <%= f.text %>
+                        </li>
+                      <% } %>
                     <% }); %>
+                  </ul>
+                  <div class="pr-commit">
+                    <div class="pr-commit-title">COMMITMENT SUMMARY</div>
+                    <div class="pr-commit-desc">
+                      <%= plan.commitment || '' %>
+                    </div>
+                  </div>
                 </div>
-                <% } %>
+              <% }); %>
             </div>
 
     </div>
@@ -2396,7 +2420,7 @@
         <div class="tm-grid">
           <!-- Top-left: Digivise responsibility (green) -->
           <div class="tm-cell tm-cell-green">
-            <div class="tm-cell-icon">👥</div>
+            <div class="tm-cell-icon"><%- svgIcons['team'] %></div>
             <div class="tm-cell-title">
               <%= termsData.digivise.title %>
             </div>
@@ -2413,7 +2437,7 @@
           <!-- Top-right: photo placeholder -->
           <div class="tm-cell tm-cell-photo">
             <div class="tm-photo-inner">
-              <div class="tm-photo-icon">🖥️</div>
+              <div class="tm-photo-icon"><%- svgIcons['monitor'] %></div>
               <div class="tm-photo-label">Tim Digivise<br>bekerja untuk Anda</div>
             </div>
           </div>
@@ -2421,14 +2445,14 @@
           <!-- Bottom-left: photo placeholder -->
           <div class="tm-cell tm-cell-photo">
             <div class="tm-photo-inner tm-photo-inner-alt">
-              <div class="tm-photo-icon">🤝</div>
+              <div class="tm-photo-icon"><%- svgIcons['handshake'] %></div>
               <div class="tm-photo-label">Kolaborasi aktif<br>bersama tim klien</div>
             </div>
           </div>
 
           <!-- Bottom-right: Client responsibility (green) -->
           <div class="tm-cell tm-cell-green">
-            <div class="tm-cell-icon">👤</div>
+            <div class="tm-cell-icon"><%- svgIcons['user'] %></div>
             <div class="tm-cell-title">
               <%= termsData.client.title %>
             </div>
@@ -2530,17 +2554,17 @@
         <div class="ty-contacts">
           <!-- Phone -->
           <div class="ty-contact-item">
-            <div class="ty-contact-icon">📞</div>
+            <div class="ty-contact-icon"><%- svgIcons['phone'] %></div>
             <div class="ty-contact-label">+62 877-2277-7702</div>
           </div>
           <!-- Website -->
           <div class="ty-contact-item">
-            <div class="ty-contact-icon">🌐</div>
+            <div class="ty-contact-icon"><%- svgIcons['globe'] %></div>
             <div class="ty-contact-label">digiviseeducation.com</div>
           </div>
           <!-- Location -->
           <div class="ty-contact-item">
-            <div class="ty-contact-icon">📍</div>
+            <div class="ty-contact-icon"><%- svgIcons['mappin'] %></div>
             <div class="ty-contact-label">Arcamanik, Kota Bandung</div>
           </div>
         </div>

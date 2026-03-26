@@ -87,26 +87,26 @@ function getKeyFindings(modules) {
     if (modules.digital && modules.creative) {
         // Hybrid: 2 digital + 2 creative (max 4)
         return [
-            { icon: '💰', label: 'Revenue', desc: '[Deskripsi kondisi revenue klien]' },
-            { icon: '📢', label: 'Campaign', desc: '[Deskripsi kondisi campaign klien]' },
-            { icon: '🎨', label: 'Creative', desc: '[Deskripsi kondisi creative & konten klien]' },
-            { icon: '🔍', label: 'Evaluasi', desc: '[Deskripsi kondisi evaluasi menyeluruh]' },
+            { icon: 'revenue', label: 'Revenue', desc: '[Deskripsi kondisi revenue klien]' },
+            { icon: 'campaign', label: 'Campaign', desc: '[Deskripsi kondisi campaign klien]' },
+            { icon: 'performa', label: 'Creative', desc: '[Deskripsi kondisi creative & konten klien]' },
+            { icon: 'evaluasi', label: 'Evaluasi', desc: '[Deskripsi kondisi evaluasi menyeluruh]' },
         ];
     }
     if (modules.digital) {
         return [
-            { icon: '💰', label: 'Revenue', desc: '[Deskripsi kondisi revenue klien]' },
-            { icon: '📢', label: 'Campaign', desc: '[Deskripsi kondisi campaign klien]' },
-            { icon: '📊', label: 'Performa', desc: '[Deskripsi kondisi performa klien]' },
-            { icon: '🔍', label: 'Evaluasi', desc: '[Deskripsi kondisi evaluasi klien]' },
+            { icon: 'revenue', label: 'Revenue', desc: '[Deskripsi kondisi revenue klien]' },
+            { icon: 'campaign', label: 'Campaign', desc: '[Deskripsi kondisi campaign klien]' },
+            { icon: 'performa', label: 'Performa', desc: '[Deskripsi kondisi performa klien]' },
+            { icon: 'evaluasi', label: 'Evaluasi', desc: '[Deskripsi kondisi evaluasi klien]' },
         ];
     }
     if (modules.creative) {
         return [
-            { icon: '🎨', label: 'Creative', desc: '[Deskripsi kondisi aset kreatif klien]' },
-            { icon: '📸', label: 'Konten', desc: '[Deskripsi kondisi produksi konten klien]' },
-            { icon: '🖼️', label: 'Branding', desc: '[Deskripsi konsistensi identitas visual klien]' },
-            { icon: '🔍', label: 'Evaluasi', desc: '[Deskripsi kondisi performa konten klien]' },
+            { icon: 'performa', label: 'Creative', desc: '[Deskripsi kondisi aset kreatif klien]' },
+            { icon: 'campaign', label: 'Konten', desc: '[Deskripsi kondisi produksi konten klien]' },
+            { icon: 'clipboard', label: 'Branding', desc: '[Deskripsi konsistensi identitas visual klien]' },
+            { icon: 'evaluasi', label: 'Evaluasi', desc: '[Deskripsi kondisi performa konten klien]' },
         ];
     }
     return [];
