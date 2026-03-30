@@ -11,22 +11,57 @@ Generate PDF proposal penawaran klien (11 halaman, pitch deck style) dari input 
 
 ```
 Lovable (UI)
-    │  POST /generate  { clientName, serviceType, ... }
+    │  POST /v1/generate  { clientName, serviceType, ... }
+    │  Header: X-API-Key (jika API_KEY di-set)
     ▼
-server.js  (Express + ngrok)
+server.js  (Express + Helmet + Rate Limit + Zod validation)
+    │  Middleware: CORS whitelist, API key auth, rate limiting, request ID
+    │  Validates payload via Zod schema
     │  calls generateProposal(data)
     ▼
 execution/generate_proposal.js
     │  1. Resolve modules via serviceType
     │  2. Call content_modules.js helpers
-    │  3. Build ejsPayload
+    │  3. Build ejsPayload (with LIMITS constants)
     │  4. Render EJS template → HTML
-    │  5. Puppeteer → PDF
+    │  5. Puppeteer (pooled browser) → PDF
     ▼
 execution/content_modules.js  ← library konten per modul
-templates/proposal_template.ejs  ← satu template tunggal, tidak duplikat
+templates/proposal_template.ejs / proposal_template_b.ejs
 output/{clientName}_{timestamp}.pdf
 ```
+
+### API Endpoints (v1)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/health` | Health check (no auth) |
+| GET | `/v1/ngrok-url` | Active ngrok tunnel URL |
+| POST | `/v1/generate` | Generate PDF (stricter rate limit) |
+| GET | `/v1/download/:file` | Download PDF (path traversal protected) |
+| GET | `/v1/list` | List generated PDFs |
+| POST | `/v1/preview` | HTML preview (no PDF) |
+
+Old endpoints (`/generate`, `/download/:file`, `/list`, `/preview`) redirect to `/v1/*` for backward compatibility.
+
+### Security
+
+- **API Key Auth**: Set `API_KEY` env var → requests must include `X-API-Key` header
+- **Rate Limiting**: Global (30/min) + stricter for `/v1/generate` (10/min), configurable via env
+- **CORS Whitelist**: Set `CORS_ORIGINS` env var (comma-separated)
+- **Path Traversal**: `/download` validates resolved path stays inside output dir, only `.pdf` allowed
+- **Error Sanitization**: 500 errors never expose stack traces or internal details
+- **Structured Logging**: Pino with request IDs for traceability
+- **Graceful Shutdown**: SIGTERM/SIGINT close HTTP + browser pool cleanly
+
+### Layout Constants (LIMITS)
+
+Defined in `generate_proposal.js` → `LIMITS` object:
+- `KEY_FINDINGS: 4`, `CHALLENGES: 5`, `KPIS: 5`, `WORKFLOW_STEPS: 5`, `SCOPE_CATEGORIES: 6`, `PRICING_PLANS: 5`
+
+### Browser Pool
+
+Puppeteer browser instance is reused across requests (not launched per-request). Auto-recovers on disconnect. Closed during graceful shutdown.
 
 ---
 

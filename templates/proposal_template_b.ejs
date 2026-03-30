@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal Penawaran — <%= clientName %></title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===================== GLOBAL / RESET ===================== */
+    :root {
+      --orange: #FF6B00;
+      --orange-light: #F7931E;
+      --purple: #2D1B69;
+      --purple-light: #6C3FC5;
+      --green: #8DC63F;
+      --green-lime: #C8E63A;
+      --white: #FFFFFF;
+      --gray: #F5F5F5;
+      --text-dark: #1A1A2E;
+      --text-body: #374151;
+      --text-muted: #4B5563;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e0e0e0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      overflow: hidden;
+      background: var(--white);
+      position: relative;
+      margin: 0 auto 20px;
+      page-break-after: always;
+    }
+
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; page-break-after: always; }
+    }
+
+    /* ===================== PAGE 1: COVER ===================== */
+    .b-cover {
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-cover-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      display: flex;
+    }
+
+    .b-cover-bar-seg1 { flex: 1; background: var(--orange); }
+    .b-cover-bar-seg2 { flex: 1; background: var(--green); }
+    .b-cover-bar-seg3 { flex: 1; background: var(--purple); }
+
+    .b-cover-logo {
+      position: absolute;
+      top: 28px;
+      left: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-cover-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+    }
+
+    .b-cover-logo-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .b-cover-logo-bar {
+      height: 3px;
+      border-radius: 1px;
+    }
+
+    .b-cover-logo-bar:nth-child(1) { background: var(--orange); width: 24px; }
+    .b-cover-logo-bar:nth-child(2) { background: var(--green); width: 18px; }
+    .b-cover-logo-bar:nth-child(3) { background: var(--text-dark); width: 24px; }
+
+    .b-cover-dots {
+      position: absolute;
+      top: 50%;
+      right: 48px;
+      transform: translateY(-50%);
+      display: grid;
+      grid-template-columns: repeat(4, 8px);
+      grid-template-rows: repeat(12, 8px);
+      gap: 8px;
+    }
+
+    .b-cover-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-lime);
+      opacity: 0.4;
+    }
+
+    .b-cover-dot:nth-child(3n) { opacity: 0.6; background: var(--green); }
+    .b-cover-dot:nth-child(5n) { opacity: 0.25; }
+
+    .b-cover-main {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .b-cover-deco-letter {
+      position: absolute;
+      top: 50%;
+      left: 36px;
+      transform: translateY(-60%);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 320px;
+      font-weight: 900;
+      color: var(--orange);
+      opacity: 0.06;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .b-cover-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.0;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-cover-line {
+      width: 80px;
+      height: 4px;
+      background: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .b-cover-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      margin-bottom: 0;
+    }
+
+    .b-cover-client-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+    }
+
+    .b-cover-client-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 6px;
+    }
+
+    /* ===================== PAGE 2: EXECUTIVE SUMMARY ===================== */
+    .b-exec {
+      background: var(--white);
+      position: relative;
+      display: flex;
+      flex-direction: row;
+    }
+
+    .b-exec-sidebar {
+      width: 28px;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b-exec-sidebar-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    .b-exec-content {
+      flex: 1;
+      padding: 52px 44px 32px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .b-exec-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.05;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .b-exec-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 28px;
+    }
+
+    .b-exec-stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .b-exec-stat {
+      flex: 1;
+      background: var(--white);
+      border-left: 4px solid var(--orange);
+      padding: 24px 20px;
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid var(--orange);
+    }
+
+    .b-exec-stat:nth-child(2) {
+      border-left-color: var(--purple);
+    }
+
+    .b-exec-stat-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .b-exec-stat-sublabel {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .b-exec-stat-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .b-exec-about-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--purple);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .b-exec-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .b-exec-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .b-exec-badge {
+      border: 2px solid var(--purple);
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 2px;
+    }
+
+    /* ===================== PAGE 3: CLIENT CONTEXT & KEY FINDINGS ===================== */
+    .b-context {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .b-context-watermark {
+      position: absolute;
+      top: 32px;
+      right: 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: #F0F0F0;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .b-context-header {
+      padding: 48px 48px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-context-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .b-context-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-top: 10px;
+    }
+
+    .b-context-intro {
+      margin: 14px 48px 20px;
+      padding: 14px 0 14px 18px;
+      border-left: 4px solid var(--green-lime);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    .b-context-timeline {
+      padding: 0 48px 24px;
+      position: relative;
+    }
+
+    .b-context-tl-line {
+      position: absolute;
+      left: 72px;
+      top: 0;
+      bottom: 24px;
+      width: 2px;
+      background: var(--orange);
+    }
+
+    .b-context-finding {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 14px;
+      position: relative;
+      padding-left: 42px;
+    }
+
+    .b-context-finding-dot {
+      position: absolute;
+      left: 20px;
+      top: 12px;
+      width: 12px;
+      height: 12px;
+      background: var(--orange);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--orange);
+      border-radius: 50%;
+    }
+
+    .b-context-finding-card {
+      flex: 1;
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid var(--green);
+      padding: 16px 18px;
+      background: var(--white);
+    }
+
+    .b-context-finding-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      background: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple);
+    }
+
+    .b-context-finding-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .b-context-finding-text {
+      flex: 1;
+    }
+
+    .b-context-finding-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .b-context-finding-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===================== PAGE 4: BUSINESS CHALLENGES ===================== */
+    .b-challenges {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-challenges-triangle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid var(--purple);
+      border-bottom: 130px solid transparent;
+      opacity: 0.12;
+    }
+
+    .b-challenges-header {
+      padding: 48px 48px 20px;
+      text-align: right;
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-challenges-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .b-challenges-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-left: auto;
+      margin-top: 10px;
+    }
+
+    .b-challenges-list {
+      padding: 0 48px;
+    }
+
+    .b-challenge-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .b-challenge-row:last-child {
+      border-bottom: none;
+    }
+
+    .b-challenge-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .b-challenge-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #E8E8E8;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .b-challenge-body {
+      flex: 1;
+    }
+
+    .b-challenge-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .b-challenge-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .b-challenges-bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--orange);
+    }
+
+    /* ===================== PAGE 5: OBJECTIVES & KPI ===================== */
+    .b-okpi {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .b-okpi-tribar {
+      display: flex;
+      height: 4px;
+    }
+
+    .b-okpi-tribar-seg1 { flex: 1; background: var(--orange); }
+    .b-okpi-tribar-seg2 { flex: 1; background: var(--green); }
+    .b-okpi-tribar-seg3 { flex: 1; background: var(--purple); }
+
+    .b-okpi-header {
+      padding: 44px 48px 10px;
+    }
+
+    .b-okpi-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.05;
+    }
+
+    .b-okpi-sub {
+      font-size: 12px;
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .b-okpi-columns {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 18px 48px 24px;
+      min-height: 0;
+    }
+
+    .b-okpi-col-left {
+      width: 100%;
+    }
+
+    .b-okpi-col-right {
+      width: 100%;
+    }
+
+    .b-obj-items-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .b-okpi-section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--purple);
+      text-transform: uppercase;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--purple);
+      margin-bottom: 14px;
+    }
+
+    .b-obj-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .b-obj-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--orange);
+      min-width: 32px;
+      line-height: 1.2;
+    }
+
+    .b-obj-text {
+      font-size: 13px;
+      color: var(--text-dark);
+      line-height: 1.55;
+      padding-top: 3px;
+    }
+
+    .b-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+    }
+
+    .b-kpi-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed #D1D5DB;
+    }
+
+    .b-kpi-label {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .b-kpi-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===================== PAGE 6: WORKFLOW ===================== */
+    .b-workflow {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-wf-deco {
+      position: absolute;
+      top: 80px;
+      right: -20px;
+      width: 200px;
+      height: 480px;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    .b-wf-deco-rect {
+      position: absolute;
+      border: 3px solid var(--purple);
+    }
+
+    .b-wf-deco-rect:nth-child(1) { top: 0; right: 20px; width: 140px; height: 140px; }
+    .b-wf-deco-rect:nth-child(2) { top: 80px; right: 60px; width: 120px; height: 120px; border-color: var(--orange); }
+    .b-wf-deco-rect:nth-child(3) { top: 180px; right: 10px; width: 160px; height: 100px; border-color: var(--green); }
+    .b-wf-deco-rect:nth-child(4) { top: 300px; right: 40px; width: 100px; height: 140px; }
+
+    .b-wf-header {
+      padding: 48px 48px 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-wf-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.05;
+    }
+
+    .b-wf-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .b-wf-sub-line {
+      width: 40px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .b-wf-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .b-wf-tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .b-wf-stepper {
+      padding: 20px 48px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .b-wf-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+      min-height: 90px;
+    }
+
+    .b-wf-step-num-col {
+      width: 72px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .b-wf-step-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      padding: 4px 0;
+    }
+
+    .b-wf-step-line {
+      position: absolute;
+      top: 48px;
+      bottom: -10px;
+      left: 50%;
+      width: 2px;
+      border-left: 2px dashed #D1D5DB;
+      transform: translateX(-50%);
+    }
+
+    .b-wf-step:last-child .b-wf-step-line {
+      display: none;
+    }
+
+    .b-wf-step-body {
+      flex: 1;
+      padding: 8px 0 16px 12px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .b-wf-step:last-child .b-wf-step-body {
+      border-bottom: none;
+    }
+
+    .b-wf-step-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .b-wf-step-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===================== PAGE 7: DIGIVISE APPROACH ===================== */
+    .b-approach {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .b-ap-deco-lines {
+      position: absolute;
+      bottom: 40px;
+      right: 36px;
+      pointer-events: none;
+    }
+
+    .b-ap-header {
+      padding: 52px 48px 16px;
+    }
+
+    .b-ap-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.0;
+    }
+
+    .b-ap-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-top: 10px;
+    }
+
+    .b-ap-subtitle {
+      font-size: 14px;
+      color: var(--text-dark);
+      margin-top: 16px;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .b-ap-subtitle strong {
+      font-weight: 700;
+    }
+
+    .b-ap-cards {
+      padding: 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .b-ap-card {
+      border: 1px solid #E5E7EB;
+      border-top: 3px solid var(--purple);
+      padding: 18px 20px;
+      background: var(--white);
+    }
+
+    .b-ap-card-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .b-ap-card-text {
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .b-ap-footer {
+      position: absolute;
+      bottom: 32px;
+      left: 48px;
+      right: 48px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ===================== PAGE 8: SCOPE OF WORK ===================== */
+    .b-scope {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .b-sc-header {
+      padding: 48px 48px 12px;
+    }
+
+    .b-sc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .b-sc-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .b-sc-legend {
+      padding: 10px 48px 12px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .b-sc-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-sc-legend-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .b-sc-legend-text {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .b-sc-table-wrap {
+      padding: 0 48px 24px;
+    }
+
+    .b-sc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .b-sc-table th {
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: left;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .b-sc-table th:last-child {
+      text-align: center;
+      width: 100px;
+    }
+
+    .b-sc-cat-row td {
+      background: var(--purple-light);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 14px;
+      letter-spacing: 1px;
+    }
+
+    .b-sc-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #F3F4F6;
+      color: var(--text-body);
+      vertical-align: middle;
+    }
+
+    .b-sc-table tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+
+    .b-sc-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .b-sc-tag-included { background: var(--purple); }
+    .b-sc-tag-optional { background: #9B59B6; }
+    .b-sc-tag-phase2 { background: var(--orange); }
+
+    /* ===================== PAGE 9: PRICING & COMMITMENT ===================== */
+    .b-pricing {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .b-pr-header {
+      padding: 48px 48px 16px;
+    }
+
+    .b-pr-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.05;
+    }
+
+    .b-pr-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-top: 10px;
+    }
+
+    .b-pr-bundling-copy {
+      font-size: 12px;
+      color: #555;
+      padding: 8px 48px 4px;
+      font-style: italic;
+    }
+
+    .b-pr-table-wrap {
+      padding: 12px 48px 24px;
+    }
+
+    .b-pr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .b-pr-table th {
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 12px 14px;
+      text-align: center;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .b-pr-table th:first-child {
+      text-align: left;
+      width: 40%;
+    }
+
+    .b-pr-table th:last-child {
+      border-right: none;
+    }
+
+    .b-pr-price-row td {
+      background: rgba(247, 147, 30, 0.1);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--orange);
+      padding: 14px;
+      text-align: center;
+      border-bottom: 2px solid var(--orange);
+    }
+
+    .b-pr-price-row td:first-child {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .b-pr-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #F3F4F6;
+      color: var(--text-body);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .b-pr-table td:first-child {
+      text-align: left;
+    }
+
+    .b-pr-table tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+
+    .b-pr-check {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .b-pr-dash {
+      color: #D1D5DB;
+    }
+
+    .b-pr-commit-row td {
+      background: rgba(45, 27, 105, 0.05);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 12px 14px;
+      line-height: 1.45;
+      text-align: center;
+      border-top: 2px solid var(--purple);
+    }
+
+    .b-pr-commit-row td:first-child {
+      text-align: left;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--purple);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===================== PAGE 10: TERMS & EXPECTATIONS ===================== */
+    .b-terms {
+      background: var(--white);
+      padding: 0;
+      position: relative;
+    }
+
+    .b-tm-header {
+      padding: 48px 48px 20px;
+    }
+
+    .b-tm-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .b-tm-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-top: 10px;
+    }
+
+    .b-tm-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 12px 48px 32px;
+    }
+
+    .b-tm-col {
+      width: 100%;
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+    }
+
+    .b-tm-col-header {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-tm-col-body {
+      padding: 10px 24px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 32px;
+    }
+
+    .b-tm-item {
+      flex: 0 0 calc(50% - 16px);
+    }
+
+    .b-tm-col-header-dv {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .b-tm-col-header-cl {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .b-tm-col-header-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .b-tm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .b-tm-item:last-child {
+      border-bottom: none;
+    }
+
+    .b-tm-item-icon {
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .b-tm-item-icon-orange {
+      color: var(--orange);
+    }
+
+    .b-tm-item-text {
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .b-tm-deco {
+      position: absolute;
+      bottom: 48px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      gap: 0;
+    }
+
+    .b-tm-deco-pattern {
+      flex: 1;
+      height: 80px;
+      background-image: radial-gradient(circle, #E5E7EB 1px, transparent 1px);
+      background-size: 12px 12px;
+      opacity: 0.5;
+    }
+
+    .b-tm-footer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: var(--purple);
+    }
+
+    /* ===================== PAGE 11: THANK YOU ===================== */
+    .b-thankyou {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-ty-dot-grid {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      grid-template-columns: repeat(10, 16px);
+      grid-template-rows: repeat(10, 16px);
+      gap: 12px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .b-ty-grid-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .b-ty-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 36px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .b-ty-heading-1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--purple);
+      letter-spacing: 5px;
+      line-height: 1;
+    }
+
+    .b-ty-heading-2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 5px;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .b-ty-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--purple);
+      line-height: 1.65;
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    .b-ty-contacts {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 48px;
+    }
+
+    .b-ty-contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-ty-contact-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .b-ty-contact-label {
+      font-size: 13px;
+      color: var(--purple);
+      font-weight: 500;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <%
+  /* ── SVG ICON HELPER ── */
+  var svgIcons = {
+    'revenue':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+    'campaign':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    'performa':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    'evaluasi':    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    'iklan':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+    'budget':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+    'data':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    'scaling':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+    'search':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    'clipboard':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>',
+    'briefcase':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    'chart':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>',
+    'team':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    'monitor':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    'handshake':   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a4 4 0 0 0 8 0c0-1.5-.7-2.8-2-3.4"/><path d="M13 7a4 4 0 0 0-8 0c0 1.5.7 2.8 2 3.4"/><path d="M9.2 9.3L15 15"/><path d="M15 9.3L9.2 15"/></svg>',
+    'user':        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    'phone':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    'globe':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    'mappin':      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    'check':       '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    'zap':         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    'default':     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+  };
+
+  var emojiToSvg = {
+    '💰': 'revenue', '📢': 'campaign', '📊': 'performa', '🔍': 'evaluasi',
+    '📣': 'iklan', '💵': 'budget', '📋': 'data', '📈': 'scaling', '🔎': 'search',
+    '💼': 'briefcase', '👥': 'team', '🖥️': 'monitor', '🤝': 'handshake', '👤': 'user',
+    '📞': 'phone', '🌐': 'globe', '📍': 'mappin', '⚡': 'zap', '✔': 'check'
+  };
+
+  function renderIcon(emojiOrKey) {
+    var key = emojiToSvg[emojiOrKey] || emojiOrKey;
+    return svgIcons[key] || svgIcons['default'];
+  }
+  %>
+
+  <% /* ── MODULE VARIABLES ── */
+    var _modules=(typeof modules !=='undefined' && modules) ? modules : { digital: true, creative: false }; var d={};
+    d.clientName=clientName || 'Nama Klien' ; d.tagline=tagline || 'DIGIVISE EDUCATION' ; d.stats=stats || {
+    brands: '+50 Brands' , conversionRate: '+70% Conversion Rate' };
+    d.executiveSummary=(typeof executiveSummary !=='undefined' && executiveSummary) ? executiveSummary
+    : 'Digivise hadir sebagai growth partner.';
+    d.execBadges=(typeof execBadges !=='undefined' && execBadges && execBadges.length > 0)
+    ? execBadges
+    : ['PERFORMANCE MARKETING', 'DATA-DRIVEN', 'GROWTH PARTNER'];
+
+    d.keyFindings = (typeof keyFindings !== 'undefined' && keyFindings && keyFindings.length > 0)
+    ? keyFindings
+    : [
+    { icon: 'revenue', label: 'Revenue', desc: '' },
+    { icon: 'campaign', label: 'Campaign', desc: '' },
+    { icon: 'performa', label: 'Performa', desc: '' },
+    { icon: 'evaluasi', label: 'Evaluasi', desc: '' }
+    ];
+
+    d.challenges = (typeof challenges !== 'undefined' && challenges && challenges.length > 0)
+    ? challenges
+    : [
+    { icon: 'iklan', title: 'IKLAN', desc: 'Iklan aktif namun performa cenderung stagnan' },
+    { icon: 'budget', title: 'BUDGET', desc: 'Budget meningkat tanpa peningkatan profit sepadan' },
+    { icon: 'data', title: 'DATA', desc: 'Banyak data tersedia tetapi minim insight actionable' },
+    { icon: 'scaling', title: 'SCALLING', desc: 'Scaling dilakukan tanpa framework yang jelas' },
+    { icon: 'search', title: 'EVALUASI', desc: 'Evaluasi performa masih reaktif, bukan sistematis' }
+    ];
+
+    d.objectives = (typeof objectives !== 'undefined' && objectives && objectives.length > 0)
+    ? objectives
+    : [
+    'Meningkatkan revenue secara berkelanjutan',
+    'Menjaga efisiensi biaya iklan',
+    'Membangun sistem evaluasi dan scaling yang sehat'
+    ];
+
+    d.kpis = (typeof kpis !== 'undefined' && kpis && kpis.length > 0)
+    ? kpis
+    : [
+    { label: 'ROAS / Cost Ratio', desc: 'Mengukur efisiensi iklan dan dampaknya terhadap revenue.' },
+    { label: 'Cost per Purchase', desc: 'Memantau biaya yang dikeluarkan untuk setiap transaksi.' },
+    { label: 'Revenue Growth', desc: 'Menilai pertumbuhan bisnis secara keseluruhan.' },
+    { label: 'Conversion Rate', desc: 'Mengukur kualitas traffic dan performa funnel.' },
+    { label: 'Creative Performance Ratio', desc: 'Menilai efektivitas konten dan materi iklan.' }
+    ];
+    %>
+
+    <!-- ===================== PAGE 1: COVER ===================== -->
+    <div class="page b-cover">
+      <!-- Tricolor top bar -->
+      <div class="b-cover-bar">
+        <div class="b-cover-bar-seg1"></div>
+        <div class="b-cover-bar-seg2"></div>
+        <div class="b-cover-bar-seg3"></div>
+      </div>
+
+      <!-- Logo top-left -->
+      <div class="b-cover-logo">
+        <div class="b-cover-logo-text">DIGIVISE</div>
+        <div class="b-cover-logo-bars">
+          <div class="b-cover-logo-bar"></div>
+          <div class="b-cover-logo-bar"></div>
+          <div class="b-cover-logo-bar"></div>
+        </div>
+      </div>
+
+      <!-- Grid dots decoration right -->
+      <div class="b-cover-dots">
+        <% for (var i = 0; i < 48; i++) { %><div class="b-cover-dot"></div><% } %>
+      </div>
+
+      <!-- Oversized decorative letter -->
+      <div class="b-cover-deco-letter">P</div>
+
+      <!-- Main content -->
+      <div class="b-cover-main">
+        <div class="b-cover-title">PROPOSAL<br>PENAWARAN</div>
+        <div class="b-cover-line"></div>
+        <div class="b-cover-tagline"><%= d.tagline %></div>
+      </div>
+
+      <!-- Client name strip -->
+      <div class="b-cover-client-strip">
+        <div class="b-cover-client-name"><%= d.clientName %></div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 2: EXECUTIVE SUMMARY ===================== -->
+    <div class="page b-exec">
+      <!-- Purple sidebar -->
+      <div class="b-exec-sidebar">
+        <span class="b-exec-sidebar-text">EXECUTIVE SUMMARY</span>
+      </div>
+
+      <!-- Main content -->
+      <div class="b-exec-content">
+        <h2 class="b-exec-title">EXECUTIVE<br>SUMMARY</h2>
+        <div class="b-exec-line"></div>
+
+        <!-- Stat cards -->
+        <div class="b-exec-stats">
+          <div class="b-exec-stat">
+            <div class="b-exec-stat-value"><%= d.stats.brands %></div>
+            <div class="b-exec-stat-sublabel">Brands</div>
+            <div class="b-exec-stat-desc">Brands Dibantu Berkembang</div>
+          </div>
+          <div class="b-exec-stat">
+            <div class="b-exec-stat-value"><%= d.stats.conversionRate %></div>
+            <div class="b-exec-stat-sublabel">Conversion Rate</div>
+            <div class="b-exec-stat-desc">Average Conversion Rate</div>
+          </div>
+        </div>
+
+        <div class="b-exec-about-label">TENTANG KAMI</div>
+        <p class="b-exec-desc"><%= d.executiveSummary %></p>
+
+        <div class="b-exec-badges">
+          <% d.execBadges.forEach(function(badge) { %>
+            <span class="b-exec-badge"><%= badge %></span>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 3: CLIENT CONTEXT & KEY FINDINGS ===================== -->
+    <div class="page b-context">
+      <!-- Watermark number -->
+      <div class="b-context-watermark">03</div>
+
+      <div class="b-context-header">
+        <h2 class="b-context-title">CLIENT CONTEXT<br>&amp; KEY FINDINGS</h2>
+        <div class="b-context-line"></div>
+      </div>
+
+      <div class="b-context-intro">
+        <% var _kfi=(typeof keyFindingsIntro !=='undefined' && keyFindingsIntro) ? keyFindingsIntro
+          : 'Berdasarkan diskusi dan peninjauan awal bersama tim klien, kami mencatat beberapa kondisi utama yang saat ini memengaruhi performa bisnis dan aktivitas pemasaran.'; %>
+        <%= _kfi %>
+      </div>
+
+      <!-- Timeline findings -->
+      <div class="b-context-timeline">
+        <div class="b-context-tl-line"></div>
+        <% d.keyFindings.forEach(function(f, i) { %>
+          <div class="b-context-finding">
+            <div class="b-context-finding-dot"></div>
+            <div class="b-context-finding-card">
+              <div class="b-context-finding-body">
+                <div class="b-context-finding-icon"><%- renderIcon(f.icon) %></div>
+                <div class="b-context-finding-text">
+                  <div class="b-context-finding-label"><%= f.label %></div>
+                  <div class="b-context-finding-desc"><%= f.desc %></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 4: BUSINESS CHALLENGES ===================== -->
+    <div class="page b-challenges">
+      <!-- Decorative triangle -->
+      <div class="b-challenges-triangle"></div>
+
+      <div class="b-challenges-header">
+        <div class="b-challenges-title">BUSINESS<br>CHALLENGES</div>
+        <div class="b-challenges-line"></div>
+      </div>
+
+      <div class="b-challenges-list">
+        <% d.challenges.slice(0, 5).forEach(function(ch, idx) { %>
+          <div class="b-challenge-row">
+            <div class="b-challenge-num"><%= String(idx + 1).padStart(2, '0') %></div>
+            <div class="b-challenge-icon"><%- renderIcon(ch.icon || 'zap') %></div>
+            <div class="b-challenge-body">
+              <h3><%= ch.title %></h3>
+              <p><%= ch.desc %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+
+      <div class="b-challenges-bottom-bar"></div>
+    </div>
+
+    <!-- ===================== PAGE 5: OBJECTIVES & KPI ===================== -->
+    <div class="page b-okpi">
+      <!-- Tricolor bar -->
+      <div class="b-okpi-tribar">
+        <div class="b-okpi-tribar-seg1"></div>
+        <div class="b-okpi-tribar-seg2"></div>
+        <div class="b-okpi-tribar-seg3"></div>
+      </div>
+
+      <div class="b-okpi-header">
+        <h2 class="b-okpi-title">OBJECTIVES &amp; KPI</h2>
+        <div class="b-okpi-sub">
+          <%= (typeof kpiSubtitle !=='undefined' && kpiSubtitle) ? kpiSubtitle : 'DIGITAL MARKETING' %>
+        </div>
+      </div>
+
+      <div class="b-okpi-columns">
+        <!-- Objectives (horizontal row) -->
+        <div class="b-okpi-col-left">
+          <div class="b-okpi-section-label">Objectives</div>
+          <div class="b-obj-items-row">
+            <% d.objectives.forEach(function(obj, idx) { %>
+              <div class="b-obj-item">
+                <div class="b-obj-num"><%= String(idx + 1).padStart(2, '0') %></div>
+                <div class="b-obj-text"><%= obj %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- KPIs (2-column grid) -->
+        <div class="b-okpi-col-right">
+          <div class="b-okpi-section-label">KPI (Key Performance Indicator)</div>
+          <div class="b-kpi-grid">
+            <% d.kpis.forEach(function(kpi) { %>
+              <div class="b-kpi-item">
+                <div class="b-kpi-label"><%= kpi.label %></div>
+                <div class="b-kpi-desc"><%= kpi.desc %></div>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 6: WORKFLOW ===================== -->
+    <div class="page b-workflow">
+      <!-- Decorative rectangles -->
+      <div class="b-wf-deco">
+        <div class="b-wf-deco-rect"></div>
+        <div class="b-wf-deco-rect"></div>
+        <div class="b-wf-deco-rect"></div>
+        <div class="b-wf-deco-rect"></div>
+      </div>
+
+      <div class="b-wf-header">
+        <h2 class="b-wf-title">WORKFLOW</h2>
+        <div class="b-wf-sub-row">
+          <div class="b-wf-sub-line"></div>
+          <span class="b-wf-subtitle">
+            <%= (typeof workflowLabel !=='undefined' && workflowLabel) ? workflowLabel : 'DIGITAL MARKETING' %>
+          </span>
+        </div>
+        <p class="b-wf-tagline"><em>
+          <%= (typeof workflow !=='undefined' && workflow && workflow.subtitle) ? workflow.subtitle
+            : 'Alur kerja untuk mengoptimalkan campaign bisnis anda' %>
+        </em></p>
+      </div>
+
+      <% var wfSteps; if (typeof workflow !=='undefined' && workflow && workflow.steps && workflow.steps.length > 0) {
+        wfSteps = workflow.steps.slice(0, 5);
+      } else {
+        wfSteps = [
+        { num: 1, label: 'Onboarding dan audit awal', desc: 'Pengumpulan data dan pemahaman kondisi brand' },
+        { num: 2, label: 'Strategy alignment', desc: 'Penentuan arah strategi dan prioritas' },
+        { num: 3, label: 'Implementasi dan testing', desc: 'Implementasi campaign dan creative testing' },
+        { num: 4, label: 'Evaluasi rutin', desc: 'Evaluasi dan penyesuaian berdasarkan performa' },
+        { num: 5, label: 'Optimization dan scaling', desc: 'Insight dan rekomendasi pengembangan' }
+        ];
+      } %>
+
+      <div class="b-wf-stepper">
+        <% wfSteps.forEach(function(s, idx) { %>
+          <div class="b-wf-step">
+            <div class="b-wf-step-num-col">
+              <div class="b-wf-step-num"><%= String(s.num).padStart(2, '0') %></div>
+              <div class="b-wf-step-line"></div>
+            </div>
+            <div class="b-wf-step-body">
+              <div class="b-wf-step-label"><%= s.label %></div>
+              <div class="b-wf-step-desc"><%= s.desc %></div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 7: DIGIVISE APPROACH ===================== -->
+    <div class="page b-approach">
+      <!-- Diagonal lines decoration -->
+      <div class="b-ap-deco-lines">
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" opacity="0.15">
+          <line x1="20" y1="100" x2="100" y2="20" stroke="#8DC63F" stroke-width="2"/>
+          <line x1="35" y1="100" x2="100" y2="35" stroke="#8DC63F" stroke-width="2"/>
+          <line x1="50" y1="100" x2="100" y2="50" stroke="#8DC63F" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="b-ap-header">
+        <h2 class="b-ap-title">DIGIVISE<br>APPROACH</h2>
+        <div class="b-ap-line"></div>
+        <p class="b-ap-subtitle">
+          <%= (typeof approach !=='undefined' && approach && approach.subtitle) ? approach.subtitle
+            : 'Cara kami sederhana: <strong>jelas arahnya, rapi prosesnya, dan bisa diukur hasilnya.</strong>' %>
+        </p>
+      </div>
+
+      <div class="b-ap-cards">
+        <% var apPoints; if (typeof approach !=='undefined' && approach && approach.points && approach.points.length > 0) {
+          apPoints = approach.points;
+        } else {
+          apPoints = [
+          'Pendekatan DIG',
+          'Fokus pada pertumbuhan bisnis',
+          'Proses yang konsisten',
+          'Berperan sebagai partner strategis, bukan sekadar eksekutor'
+          ];
+        }
+        apPoints.forEach(function(pt, idx) { %>
+          <div class="b-ap-card">
+            <div class="b-ap-card-num"><%= String(idx + 1).padStart(2, '0') %>.</div>
+            <div class="b-ap-card-text"><%= pt %></div>
+          </div>
+        <% }); %>
+      </div>
+
+      <div class="b-ap-footer">
+        <%= (typeof approach !=='undefined' && approach && approach.footer) ? approach.footer
+          : 'Kami percaya bahwa digital marketing yang efektif dibangun dari strategi yang tepat, eksekusi yang disiplin, dan evaluasi yang konsisten.' %>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 8: SCOPE OF WORK ===================== -->
+    <div class="page b-scope">
+      <div class="b-sc-header">
+        <h2 class="b-sc-title">SCOPE OF WORK</h2>
+        <p class="b-sc-sub">
+          <%= (typeof resolvedScopeSubtitle !=='undefined' && resolvedScopeSubtitle) ? resolvedScopeSubtitle : 'Digital Marketing' %>
+        </p>
+      </div>
+
+      <!-- Legend -->
+      <div class="b-sc-legend">
+        <div class="b-sc-legend-item">
+          <span class="b-sc-legend-badge" style="background:var(--purple);">INCLUDED</span>
+          <span class="b-sc-legend-text">Termasuk dalam scope kerja awal</span>
+        </div>
+        <div class="b-sc-legend-item">
+          <span class="b-sc-legend-badge" style="background:#9B59B6;">OPTIONAL</span>
+          <span class="b-sc-legend-text">Dapat ditambahkan sesuai kebutuhan</span>
+        </div>
+        <div class="b-sc-legend-item">
+          <span class="b-sc-legend-badge" style="background:var(--orange);">PHASE 2</span>
+          <span class="b-sc-legend-text">Direkomendasikan untuk tahap lanjutan</span>
+        </div>
+      </div>
+
+      <!-- Scope table -->
+      <div class="b-sc-table-wrap">
+        <table class="b-sc-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% var scopeCategories; if (typeof resolvedScopeCategories !=='undefined' && resolvedScopeCategories && resolvedScopeCategories.length > 0) {
+              scopeCategories = resolvedScopeCategories;
+            } else if (typeof scopeOfWork !== 'undefined' && scopeOfWork && scopeOfWork.categories) {
+              scopeCategories = scopeOfWork.categories;
+            } else {
+              scopeCategories = [
+              { title: 'STRATEGY + ANALYSIS', items: [
+              { text: 'Audit performa akun dan data historis', tag: 'INCLUDED' },
+              { text: 'Identifikasi produk dan funnel prioritas', tag: 'INCLUDED' },
+              { text: 'Penyusunan strategi berbasis data', tag: 'INCLUDED' },
+              { text: 'Advanced funnel + SKU expansion analysis', tag: 'PHASE 2' }
+              ]},
+              { title: 'CAMPAIGN EXECUTION', items: [
+              { text: 'Setup dan optimasi campaign', tag: 'INCLUDED' },
+              { text: 'Budget dan bid management', tag: 'INCLUDED' },
+              { text: 'Audience dan placement optimization', tag: 'INCLUDED' },
+              { text: 'Scaling agresif multi-campaign', tag: 'PHASE 2' }
+              ]},
+              { title: 'CREATIVE + MESSAGING', items: [
+              { text: 'Penyusunan creative brief', tag: 'INCLUDED' },
+              { text: 'Testing dan iterasi creative', tag: 'INCLUDED' },
+              { text: 'Analisis performa creative', tag: 'INCLUDED' },
+              { text: 'Eksplorasi format creative lanjutan + eksperimen besar', tag: 'OPTIONAL' }
+              ]},
+              { title: 'MONITORING + REPORTING', items: [
+              { text: 'Monitoring performa harian', tag: 'INCLUDED' },
+              { text: 'Insight mingguan', tag: 'INCLUDED' },
+              { text: 'Evaluasi dan penyesuaian strategi bulanan', tag: 'INCLUDED' },
+              { text: 'Dashboard lanjutan + automation reporting', tag: 'OPTIONAL' }
+              ]}
+              ];
+            }
+            scopeCategories.forEach(function(cat) { %>
+              <tr class="b-sc-cat-row"><td colspan="2"><%= cat.title %></td></tr>
+              <% cat.items.forEach(function(item) { %>
+                <tr>
+                  <td><%= item.text %></td>
+                  <td style="text-align:center;">
+                    <span class="b-sc-tag b-sc-tag-<%= item.tag.toLowerCase().replace(' ','') %>"><%= item.tag %></span>
+                  </td>
+                </tr>
+              <% }); %>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 9: PRICING & COMMITMENT ===================== -->
+    <div class="page b-pricing">
+      <div class="b-pr-header">
+        <h2 class="b-pr-title">PRICING &amp;<br>COMMITMENT</h2>
+        <div class="b-pr-line"></div>
+      </div>
+
+      <% if (typeof bundlingCopy !=='undefined' && bundlingCopy) { %>
+        <p class="b-pr-bundling-copy"><%= bundlingCopy %></p>
+      <% } %>
+
+      <% var pricingPlans; if (typeof pricing !=='undefined' && pricing && pricing.plans && pricing.plans.length > 0) {
+        pricingPlans = pricing.plans;
+      } else {
+        pricingPlans = [
+        {
+          name: 'BASIC PLAN', price: '[Harga Basic Plan]',
+          commitment: 'Flexible month-to-month setup with minimal commitment.',
+          features: [
+          { text: 'Setup campaign awal', included: true },
+          { text: 'Basic optimization', included: true },
+          { text: 'Monthly reporting', included: true },
+          { text: 'Email support', included: true },
+          { text: '1 bulan maintenance', included: true }
+          ]
+        },
+        {
+          name: 'STANDARD PLAN', price: '[Harga Standard Plan]',
+          commitment: 'Six-month commitment for steady growth and results.',
+          features: [
+          { text: 'Everything in Basic', included: true },
+          { text: 'Multi-platform campaign', included: true },
+          { text: 'Weekly reporting', included: true },
+          { text: 'Priority support', included: true },
+          { text: 'Creative consultation', included: true },
+          { text: '3 bulan maintenance', included: true }
+          ]
+        },
+        {
+          name: 'PREMIUM PLAN', price: '[Harga Premium Plan]',
+          commitment: 'Twelve-month commitment for long-term strategic partnership.',
+          features: [
+          { text: 'Everything in Standard', included: true },
+          { text: 'Full campaign management', included: true },
+          { text: 'Daily monitoring', included: true },
+          { text: 'Dedicated account manager', included: true },
+          { text: 'Advanced analytics', included: true },
+          { text: '6 bulan priority support', included: true }
+          ]
+        }
+        ];
+      }
+
+      /* Collect all unique features across plans */
+      var allFeatures = [];
+      var featureSet = {};
+      pricingPlans.forEach(function(plan) {
+        plan.features.forEach(function(f) {
+          if (f.included && !featureSet[f.text]) {
+            featureSet[f.text] = true;
+            allFeatures.push(f.text);
+          }
+        });
+      });
+
+      /* Build feature inclusion map per plan */
+      var planFeatureMap = pricingPlans.map(function(plan) {
+        var map = {};
+        plan.features.forEach(function(f) { if (f.included) map[f.text] = true; });
+        return map;
+      });
+      %>
+
+      <div class="b-pr-table-wrap">
+        <table class="b-pr-table">
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <% pricingPlans.forEach(function(plan) { %>
+                <th><%= plan.name %></th>
+              <% }); %>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Price row -->
+            <tr class="b-pr-price-row">
+              <td>Harga</td>
+              <% pricingPlans.forEach(function(plan) { %>
+                <td><%= plan.price %></td>
+              <% }); %>
+            </tr>
+            <!-- Feature rows -->
+            <% allFeatures.forEach(function(feat) { %>
+              <tr>
+                <td><%= feat %></td>
+                <% planFeatureMap.forEach(function(map) { %>
+                  <td>
+                    <% if (map[feat]) { %>
+                      <span class="b-pr-check"><%- svgIcons['check'] %></span>
+                    <% } else { %>
+                      <span class="b-pr-dash">&mdash;</span>
+                    <% } %>
+                  </td>
+                <% }); %>
+              </tr>
+            <% }); %>
+            <!-- Commitment row -->
+            <tr class="b-pr-commit-row">
+              <td>COMMITMENT</td>
+              <% pricingPlans.forEach(function(plan) { %>
+                <td><%= plan.commitment || '' %></td>
+              <% }); %>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE 10: TERMS & EXPECTATIONS ===================== -->
+    <div class="page b-terms">
+      <div class="b-tm-header">
+        <h2 class="b-tm-title">TERMS &amp;<br>EXPECTATIONS</h2>
+        <div class="b-tm-line"></div>
+      </div>
+
+      <% var termsData;
+      if (typeof terms !=='undefined' && terms) {
+        termsData = terms;
+      } else {
+        termsData = {
+          digivise: {
+            title: 'Tanggung Jawab Digivise:',
+            items: ['Penyusunan strategi + eksekusi', 'Monitoring dan optimasi performa', 'Pelaporan dan insight']
+          },
+          client: {
+            title: 'Tanggung Jawab Klien:',
+            items: ['Penyediaan akses akun + data', 'Approval materi tepat waktu', 'Komunikasi dan kolaborasi aktif']
+          }
+        };
+      } %>
+
+      <div class="b-tm-cols">
+        <!-- Digivise column -->
+        <div class="b-tm-col">
+          <div class="b-tm-col-header b-tm-col-header-dv">
+            <span style="font-size:20px;"><%- svgIcons['team'] %></span>
+            <span class="b-tm-col-header-title"><%= termsData.digivise.title %></span>
+          </div>
+          <div class="b-tm-col-body">
+            <% termsData.digivise.items.forEach(function(item) { %>
+              <div class="b-tm-item">
+                <span class="b-tm-item-icon"><%- svgIcons['check'] %></span>
+                <span class="b-tm-item-text"><%= item %></span>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+
+        <!-- Client column -->
+        <div class="b-tm-col">
+          <div class="b-tm-col-header b-tm-col-header-cl">
+            <span style="font-size:20px;"><%- svgIcons['user'] %></span>
+            <span class="b-tm-col-header-title"><%= termsData.client.title %></span>
+          </div>
+          <div class="b-tm-col-body">
+            <% termsData.client.items.forEach(function(item) { %>
+              <div class="b-tm-item">
+                <span class="b-tm-item-icon b-tm-item-icon-orange"><%- svgIcons['check'] %></span>
+                <span class="b-tm-item-text"><%= item %></span>
+              </div>
+            <% }); %>
+            <% if (typeof termsExtraItems !=='undefined' && termsExtraItems && termsExtraItems.length > 0) {
+              termsExtraItems.forEach(function(extra) { %>
+                <div class="b-tm-item">
+                  <span class="b-tm-item-icon b-tm-item-icon-orange"><%- svgIcons['check'] %></span>
+                  <span class="b-tm-item-text"><%= extra %></span>
+                </div>
+            <% }); } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dot pattern decoration -->
+      <div class="b-tm-deco">
+        <div class="b-tm-deco-pattern"></div>
+      </div>
+
+      <div class="b-tm-footer-bar"></div>
+    </div>
+
+    <!-- ===================== PAGE 11: THANK YOU ===================== -->
+    <div class="page b-thankyou">
+      <!-- Dot grid background -->
+      <div class="b-ty-dot-grid">
+        <% for (var i = 0; i < 100; i++) { %><div class="b-ty-grid-dot"></div><% } %>
+      </div>
+
+      <div class="b-ty-content">
+        <div class="b-ty-heading-1">THANK</div>
+        <div class="b-ty-heading-2">YOU</div>
+        <p class="b-ty-subtitle">
+          Kami yakin kerja sama ini dapat membantu brand Anda tumbuh secara terukur dan berkelanjutan.
+          Untuk itu, kami menyarankan diskusi lanjutan sebelum implementasi dimulai.
+        </p>
+
+        <div class="b-ty-contacts">
+          <div class="b-ty-contact-item">
+            <div class="b-ty-contact-icon"><%- svgIcons['phone'] %></div>
+            <div class="b-ty-contact-label">+62 877-2277-7702</div>
+          </div>
+          <div class="b-ty-contact-item">
+            <div class="b-ty-contact-icon"><%- svgIcons['globe'] %></div>
+            <div class="b-ty-contact-label">digiviseeducation.com</div>
+          </div>
+          <div class="b-ty-contact-item">
+            <div class="b-ty-contact-icon"><%- svgIcons['mappin'] %></div>
+            <div class="b-ty-contact-label">Arcamanik, Kota Bandung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>

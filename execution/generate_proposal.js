@@ -23,6 +23,64 @@ const path = require('path');
 
 const CM = require('./content_modules');
 
+// ==================== LAYOUT CONSTANTS ====================
+const LIMITS = {
+  KEY_FINDINGS: 4,
+  CHALLENGES: 5,
+  OBJECTIVES: 10,
+  KPIS: 5,
+  WORKFLOW_STEPS: 5,
+  SCOPE_CATEGORIES: 6,
+  PRICING_PLANS: 5,
+};
+
+const VALID_TEMPLATES = {
+  'A': 'proposal_template.ejs',
+  'B': 'proposal_template_b.ejs',
+};
+
+// ==================== BROWSER POOL ====================
+/**
+ * Reusable Puppeteer browser instance.
+ * Avoids cold-start overhead per PDF generation (~500ms-1s per launch).
+ * The pool auto-recovers if the browser crashes.
+ */
+let _browser = null;
+let _browserLaunchPromise = null;
+
+async function getBrowser() {
+  if (_browser && _browser.connected) return _browser;
+
+  // Prevent multiple concurrent launches
+  if (_browserLaunchPromise) return _browserLaunchPromise;
+
+  _browserLaunchPromise = puppeteer.launch({
+    headless: 'new',
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+  });
+
+  try {
+    _browser = await _browserLaunchPromise;
+
+    // Auto-recover on disconnect
+    _browser.on('disconnected', () => {
+      _browser = null;
+      _browserLaunchPromise = null;
+    });
+
+    return _browser;
+  } finally {
+    _browserLaunchPromise = null;
+  }
+}
+
+async function closeBrowserPool() {
+  if (_browser && _browser.connected) {
+    await _browser.close();
+    _browser = null;
+  }
+}
+
 // ==================== DUMMY DATA (used when run standalone) ====================
 const DUMMY_DATA = {
   serviceType: 'digital',  // 'digital' | 'creative' | 'bundling'
@@ -64,7 +122,6 @@ const DUMMY_DATA = {
     { label: 'Creative Performance Ratio', desc: 'Menilai efektivitas konten dan materi iklan.' }
   ],
 
-  // ── Page 6: Workflow ──────────────────────────────────────────────────────
   workflow: {
     subtitle: 'Alur kerja untuk mengoptimalkan campaign bisnis anda',
     steps: [
@@ -76,7 +133,6 @@ const DUMMY_DATA = {
     ]
   },
 
-  // ── Page 7: Approach ──────────────────────────────────────────────────────
   approach: {
     subtitle: 'Cara kami sederhana: jelas arahnya, rapi prosesnya, dan bisa diukur hasilnya.',
     points: [
@@ -88,7 +144,6 @@ const DUMMY_DATA = {
     footer: 'Kami percaya bahwa digital marketing yang efektif dibangun dari strategi yang tepat, eksekusi yang disiplin, dan evaluasi yang konsisten.'
   },
 
-  // ── Page 8: Scope of Work ────────────────────────────────────────────────
   scopeOfWork: {
     categories: [
       {
@@ -126,7 +181,6 @@ const DUMMY_DATA = {
     ]
   },
 
-  // ── Page 9: Pricing & Commitment ─────────────────────────────────────────
   pricing: {
     plans: [
       {
@@ -170,7 +224,6 @@ const DUMMY_DATA = {
     ]
   },
 
-  // ── Page 10: Terms & Expectations ─────────────────────────────────────────
   terms: {
     digivise: {
       title: 'Tanggung Jawab Digivise:',
@@ -181,17 +234,9 @@ const DUMMY_DATA = {
       items: ['Penyediaan akses akun & data', 'Approval materi tepat waktu', 'Komunikasi dan kolaborasi aktif']
     }
   }
-
-  // ── Page 11: Thank You ───────────────────────────────────────────────────────
-  // Static page — phone: +62 877-2277-7702, website: digiviseeducation.com,
-  // location: Arcamanik, Kota Bandung. No dynamic data needed.
 };
 
 // ==================== DEFAULT PLAN FEATURES PER MODULE ====================
-/**
- * Default features per pricing plan tier, per serviceType.
- * Used when Lovable sends a plan with price but no features array.
- */
 const DEFAULT_PLAN_FEATURES = {
   digital: [
     {
@@ -299,17 +344,10 @@ const DEFAULT_PLAN_FEATURES = {
 
 // ==================== CONTENT RESOLVERS ====================
 
-/**
- * Check if a string has real content (not empty/whitespace).
- */
 function hasText(v) {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
-/**
- * Check if an array has at least one item with real text content.
- * Used to detect Lovable's empty placeholder arrays.
- */
 function hasContentArray(arr) {
   if (!Array.isArray(arr) || arr.length === 0) return false;
   return arr.some(item => {
@@ -321,26 +359,16 @@ function hasContentArray(arr) {
   });
 }
 
-/**
- * Normalize a single feature item to { text, included } format.
- * Accepts: string, { text, included }, or { text } (included=true by default).
- */
 function normalizeFeature(f) {
   if (typeof f === 'string') return { text: f, included: true };
   return { text: f.text || '', included: f.included !== false };
 }
 
-/**
- * Resolve pricing plans.
- * If Lovable sends plans without features, fill from DEFAULT_PLAN_FEATURES per tier.
- * If no plans sent at all, use full DUMMY_DATA defaults.
- */
 function resolvePricing(incomingPricing, serviceType) {
   const tierKey = (serviceType === 'bundling') ? 'bundling'
     : (serviceType === 'creative') ? 'creative' : 'digital';
   const tierDefaults = DEFAULT_PLAN_FEATURES[tierKey];
 
-  // Normalize: accept flat array OR {plans:[]} object OR null
   let plansList = null;
   if (Array.isArray(incomingPricing)) {
     plansList = incomingPricing;
@@ -348,16 +376,13 @@ function resolvePricing(incomingPricing, serviceType) {
     plansList = incomingPricing.plans;
   }
 
-  // No pricing sent at all → use DUMMY_DATA pricing (already has features)
   if (!plansList || plansList.length === 0) {
     return DUMMY_DATA.pricing;
   }
 
-  // Pricing sent → normalize each plan, fill gaps from tier defaults
-  const plans = plansList.map((plan, i) => {
+  const plans = plansList.slice(0, LIMITS.PRICING_PLANS).map((plan, i) => {
     const def = tierDefaults[i] || tierDefaults[tierDefaults.length - 1];
 
-    // Normalize price: handle integer, numeric-only string, or pre-formatted string
     let price = plan.price;
     if (typeof price === 'number') {
       price = `Rp ${price.toLocaleString('id-ID')}`;
@@ -366,8 +391,6 @@ function resolvePricing(incomingPricing, serviceType) {
     }
     price = (price && typeof price === 'string' && price.trim()) || '[Harga belum ditentukan]';
 
-    // Normalize features:
-    // Lovable may send [{ text: "", included: true }] as placeholder → treat as empty
     const featuresRaw = plan.features;
     const hasValidFeatures = Array.isArray(featuresRaw) &&
       featuresRaw.some(f => hasText(typeof f === 'string' ? f : f.text));
@@ -376,7 +399,6 @@ function resolvePricing(incomingPricing, serviceType) {
     if (hasValidFeatures) {
       features = featuresRaw.map(normalizeFeature).filter(f => f.text.trim());
     } else {
-      // Features absent or all-empty → fill from module defaults
       features = def.features;
     }
 
@@ -391,14 +413,9 @@ function resolvePricing(incomingPricing, serviceType) {
   return { plans };
 }
 
-/**
- * Resolve approach section.
- * Fills missing subtitle, points, and footer with defaults.
- */
 function resolveApproach(incomingApproach) {
   const def = DUMMY_DATA.approach;
   if (!incomingApproach) return def;
-  // Lovable may send approach with empty strings and empty arrays as placeholders
   const validPoints = Array.isArray(incomingApproach.points)
     ? incomingApproach.points.filter(p => hasText(p))
     : [];
@@ -409,11 +426,6 @@ function resolveApproach(incomingApproach) {
   };
 }
 
-/**
- * Resolve terms section.
- * Fills missing digivise/client items with defaults.
- * Also merges termsExtraItems into client.items.
- */
 function resolveTerms(incomingTerms, termsExtraItems) {
   const def = DUMMY_DATA.terms;
   const digivise = (incomingTerms && incomingTerms.digivise)
@@ -441,7 +453,6 @@ function resolveTerms(incomingTerms, termsExtraItems) {
 
 // ==================== MAIN GENERATOR ====================
 async function generateProposal(data = {}) {
-  // Merge incoming data with DUMMY_DATA defaults
   const payload = Object.assign({}, DUMMY_DATA, data);
 
   // ── 1. Resolve service modules ───────────────────────────────────────────
@@ -465,54 +476,40 @@ async function generateProposal(data = {}) {
   console.log(`[generate_proposal] Service type: ${serviceType} | modules:`, modules);
 
   // ── 3. Resolve content per slide ─────────────────────────────────────────
-  //    Priority: caller-supplied data > module defaults
-  //    Layout, CSS, and HTML structure are NEVER touched here.
-
-  // Executive Summary text (Page 2)
   const resolvedExecutiveSummary =
     (payload.executiveSummary && payload.executiveSummary !== DUMMY_DATA.executiveSummary)
       ? payload.executiveSummary
       : CM.getExecutiveSummary(modules);
 
-  // Executive badges (Page 2)
   const resolvedExecBadges = CM.getExecBadges(modules);
 
-  // Key Findings intro text (Page 3)
   const resolvedKeyFindingsIntro =
     (payload.keyFindingsIntro && payload.keyFindingsIntro !== DUMMY_DATA.keyFindingsIntro)
       ? payload.keyFindingsIntro
       : CM.getKeyFindingsIntro(modules);
 
-  // Key Findings items — max 4 to protect layout (Page 3)
-  // Only use Lovable's data if at least one item has real desc content
   const resolvedKeyFindings = (
     payload.keyFindings && payload.keyFindings.length > 0 &&
     payload.keyFindings.some(f => hasText(f.desc))
   )
-    ? payload.keyFindings.slice(0, 4)
+    ? payload.keyFindings.slice(0, LIMITS.KEY_FINDINGS)
     : CM.getKeyFindings(modules);
 
-  // Challenges — max 5 to protect layout (Page 4)
-  // Only use Lovable's data if at least one item has real desc content
   const resolvedChallenges = (
     payload.challenges && payload.challenges.length > 0 &&
     payload.challenges.some(c => hasText(c.desc))
   )
-    ? payload.challenges.slice(0, 5)
-    : DUMMY_DATA.challenges.slice(0, 5);
+    ? payload.challenges.slice(0, LIMITS.CHALLENGES)
+    : DUMMY_DATA.challenges.slice(0, LIMITS.CHALLENGES);
 
-  // Objectives — filter out empty strings, fallback if all empty (Page 5)
   const validObjectives = (payload.objectives || []).filter(o => hasText(o));
   const resolvedObjectives = validObjectives.length > 0 ? validObjectives : DUMMY_DATA.objectives;
 
-  // KPIs — filtered by module, max 5 (Page 5)
   const resolvedKPIs =
     CM.getKPIs(modules, payload.kpis && payload.kpis.length > 0 ? payload.kpis : null);
 
-  // KPI subtitle label (Page 5)
   const resolvedKPISubtitle = CM.getKPISubtitle(modules);
 
-  // Workflow — steps capped at 5 (Page 6)
   const resolvedWorkflow = CM.getWorkflow(
     modules,
     (payload.workflow && payload.workflow.steps && payload.workflow.steps.length > 0 &&
@@ -521,11 +518,8 @@ async function generateProposal(data = {}) {
       : null
   );
 
-  // Workflow label (Page 6 sub-row)
   const resolvedWorkflowLabel = CM.getWorkflowLabel(modules);
 
-  // Scope of Work — filtered by module group (Page 8)
-  // Detect if Lovable sent empty placeholder items (text: "") and fallback to defaults
   const incomingScope = payload.scopeOfWork;
   const scopeHasContent = incomingScope &&
     incomingScope.categories && incomingScope.categories.length > 0 &&
@@ -537,42 +531,26 @@ async function generateProposal(data = {}) {
     scopeHasContent ? incomingScope : null
   );
 
-  // Scope subtitle (Page 8)
   const resolvedScopeSubtitle = CM.getScopeSubtitle(modules);
-
-  // Pricing bundling copy (Page 9)
   const resolvedBundlingCopy = CM.getBundlingPositioningCopy(modules);
-
-  // Terms extra items (Page 10)
   const resolvedTermsExtraItems = CM.getTermsExtraItems(modules);
-
-  // Pricing — fill missing features/commitment per plan (Page 9)
   const resolvedPricing = resolvePricing(payload.pricing, serviceType);
-
-  // Approach — fill missing subtitle/points/footer (Page 7)
   const resolvedApproach = resolveApproach(payload.approach);
-
-  // Terms — fill missing digivise/client items + merge module extras (Page 10)
   const resolvedTerms = resolveTerms(payload.terms, resolvedTermsExtraItems);
 
-  // Stats — handle empty strings from Lovable (Page 2)
   const resolvedStats = {
     brands: (payload.stats && hasText(payload.stats.brands)) ? payload.stats.brands : '+50 Brands',
     conversionRate: (payload.stats && hasText(payload.stats.conversionRate)) ? payload.stats.conversionRate : '+70% Conversion Rate',
   };
 
-  // Tagline — handle empty string from Lovable (Page 1)
   const resolvedTagline = (hasText(payload.tagline)) ? payload.tagline : 'DIGIVISE EDUCATION';
 
   // ── 4. Build final EJS payload ───────────────────────────────────────────
   const ejsPayload = Object.assign({}, payload, {
-    // Module flags (available in template as top-level vars)
     modules,
     serviceType,
     isDigital,
     isCreative,
-
-    // Resolved content
     executiveSummary: resolvedExecutiveSummary,
     execBadges: resolvedExecBadges,
     keyFindingsIntro: resolvedKeyFindingsIntro,
@@ -586,7 +564,6 @@ async function generateProposal(data = {}) {
     resolvedScopeCategories,
     resolvedScopeSubtitle,
     bundlingCopy: resolvedBundlingCopy,
-    // Fully resolved fields (no inline fallbacks needed in template)
     pricing: resolvedPricing,
     approach: resolvedApproach,
     terms: resolvedTerms,
@@ -598,9 +575,13 @@ async function generateProposal(data = {}) {
   const outputDir = path.join(__dirname, '..', process.env.OUTPUT_DIR || 'output');
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
-
   // Resolve template path
-  const templatePath = path.join(__dirname, '../templates/proposal_template.ejs');
+  const templateId = (payload.template || 'B').toUpperCase();
+  const templateFile = VALID_TEMPLATES[templateId];
+  if (!templateFile) {
+    throw new Error(`Unknown template: "${payload.template}". Valid options: ${Object.keys(VALID_TEMPLATES).join(', ')}`);
+  }
+  const templatePath = path.join(__dirname, '../templates/', templateFile);
   if (!fs.existsSync(templatePath)) {
     throw new Error(`Template not found: ${templatePath}`);
   }
@@ -616,16 +597,13 @@ async function generateProposal(data = {}) {
   const filename = `${safeName}_${timestamp}.pdf`;
   const pdfPath = path.join(outputDir, filename);
 
-  console.log(`[generate_proposal] Launching Puppeteer...`);
+  console.log(`[generate_proposal] Launching Puppeteer (pooled)...`);
 
-  // Launch Puppeteer and generate PDF
-  const browser = await puppeteer.launch({
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
-  });
+  // Get browser from pool and generate PDF
+  const browser = await getBrowser();
+  const page = await browser.newPage();
 
   try {
-    const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'networkidle0' });
     await page.pdf({
       path: pdfPath,
@@ -634,11 +612,11 @@ async function generateProposal(data = {}) {
       margin: { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' }
     });
 
-    console.log(`[generate_proposal] ✅ PDF saved: ${pdfPath}`);
+    console.log(`[generate_proposal] PDF saved: ${pdfPath}`);
     return { success: true, pdfPath, filename };
 
   } finally {
-    await browser.close();
+    await page.close();
   }
 }
 
@@ -646,12 +624,13 @@ async function generateProposal(data = {}) {
 if (require.main === module) {
   generateProposal(DUMMY_DATA)
     .then(result => {
-      console.log('\n✅ Done!');
-      console.log(`📄 PDF: ${result.pdfPath}`);
+      console.log('\nDone!');
+      console.log(`PDF: ${result.pdfPath}`);
+      return closeBrowserPool();
     })
     .catch(err => {
-      console.error('\n❌ Error:', err.message);
-      process.exit(1);
+      console.error('\nError:', err.message);
+      return closeBrowserPool().then(() => process.exit(1));
     });
 }
 
@@ -660,4 +639,5 @@ module.exports.__dummyData = DUMMY_DATA;
 module.exports.__resolvePricing = resolvePricing;
 module.exports.__resolveApproach = resolveApproach;
 module.exports.__resolveTerms = resolveTerms;
-
+module.exports.closeBrowserPool = closeBrowserPool;
+module.exports.LIMITS = LIMITS;
